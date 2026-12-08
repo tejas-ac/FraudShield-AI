@@ -35,7 +35,7 @@ FraudShield AI demonstrates this end-to-end workflow using anonymized historical
 
 ---
 
-## Features
+# Features
 
 ### 1. Transaction Simulator
 - Replays real, labelled transactions from the dataset.
