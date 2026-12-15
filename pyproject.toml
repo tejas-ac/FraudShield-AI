@@ -1,0 +1,21 @@
+[project]
+name = "fraudshield-ai"
+version = "0.1.0"
+description = "FraudShield AI - Million-row credit card fraud lakehouse"
+requires-python = ">=3.12"
+dependencies = [
+    "polars>=1.0.0",
+    "pydantic>=2.6.0",
+    "pydantic-settings>=2.2.0",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -q"

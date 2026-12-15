@@ -1,0 +1,115 @@
+{
+  "dataset": "sparkov",
+  "generated_at_utc": "2026-12-14T15:51:33Z",
+  "is_sample": true,
+  "raw_row_count": 5003,
+  "duplicates_dropped": 3,
+  "quarantined_total": 4,
+  "quarantined_by_reason": {
+    "null_target": 0,
+    "non_binary_target": 1,
+    "null_amount": 0,
+    "nan_amount": 1,
+    "inf_amount": 1,
+    "negative_amount": 1
+  },
+  "clean_row_count": 4996,
+  "dropped_unnamed_columns": [
+    ""
+  ],
+  "dropped_pii_or_leaky_columns": [
+    "first",
+    "last",
+    "street",
+    "trans_num",
+    "cc_num"
+  ],
+  "dropped_columns": [
+    "",
+    "first",
+    "last",
+    "street",
+    "trans_num",
+    "cc_num"
+  ],
+  "splits": {
+    "train": {
+      "rows": 3497,
+      "pct_of_total": 70.0,
+      "start_utc": "2019-01-01 00:00:00 UTC",
+      "end_utc": "2019-01-13 23:06:40 UTC",
+      "min_unix_time": 1546300800,
+      "max_unix_time": 1547420800,
+      "fraud_count": 67,
+      "fraud_rate_pct": 1.9159
+    },
+    "val": {
+      "rows": 750,
+      "pct_of_total": 15.01,
+      "start_utc": "2019-01-13 23:15:51 UTC",
+      "end_utc": "2019-01-16 06:40:54 UTC",
+      "min_unix_time": 1547421351,
+      "max_unix_time": 1547620854,
+      "fraud_count": 8,
+      "fraud_rate_pct": 1.0667
+    },
+    "test": {
+      "rows": 749,
+      "pct_of_total": 14.99,
+      "start_utc": "2019-01-16 06:46:57 UTC",
+      "end_utc": "2019-01-18 13:35:40 UTC",
+      "min_unix_time": 1547621217,
+      "max_unix_time": 1547818540,
+      "fraud_count": 15,
+      "fraud_rate_pct": 2.0027
+    }
+  },
+  "amount_distribution": {
+    "target=0": {
+      "count": 4906,
+      "min": 0.97,
+      "median": 32.965,
+      "p95": 150.005,
+      "p99": 301.4065,
+      "max": 738.08
+    },
+    "target=1": {
+      "count": 90,
+      "min": 222.22,
+      "median": 826.785,
+      "p95": 1393.6335,
+      "p99": 1441.1264,
+      "max": 1446.68
+    }
+  },
+  "null_counts": {
+    "event_timestamp": 0,
+    "unix_time": 0,
+    "account_id": 0,
+    "amount": 0,
+    "target": 0,
+    "merchant": 0,
+    "category": 0,
+    "lat": 0,
+    "long": 0,
+    "merch_lat": 0,
+    "merch_long": 0,
+    "city_pop": 0,
+    "dob": 0,
+    "gender": 0,
+    "state": 0,
+    "zip": 0
+  },
+  "temporal_leakage_assertion": "PASS",
+  "temporal_leakage_check": {
+    "status": "PASS",
+    "train_max_unix_time": 1547420800,
+    "val_min_unix_time": 1547421351,
+    "val_max_unix_time": 1547620854,
+    "test_min_unix_time": 1547621217,
+    "train_lt_val": true,
+    "val_lt_test": true,
+    "t_val_start": 1547421351,
+    "t_test_start": 1547621217
+  }
+}
