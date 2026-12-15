@@ -1,0 +1,11 @@
+duckdb>=1.1.0
+joblib>=1.4.0
+numpy>=2.0.0
+polars>=1.0.0
+pydantic>=2.6.0
+pydantic-settings>=2.2.0
+pytest>=8.0.0
+scikit-learn>=1.5.0
+scipy>=1.13.0
+torch>=2.5.0
+tzdata>=2024.1

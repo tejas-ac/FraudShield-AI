@@ -77,6 +77,9 @@ class Settings(BaseSettings):
     FEATURE_ARTIFACTS_DIR: Path = Field(
         default_factory=lambda: _DEFAULT_BASE_DIR / "artifacts" / "features"
     )
+    MODEL_ARTIFACTS_DIR: Path = Field(
+        default_factory=lambda: _DEFAULT_BASE_DIR / "artifacts" / "models"
+    )
     REPORTS_DIR: Path = Field(default_factory=lambda: _DEFAULT_BASE_DIR / "reports")
 
     DUCKDB_MEMORY_LIMIT: str = "4GB"
@@ -106,6 +109,10 @@ class Settings(BaseSettings):
             "FEATURE_ARTIFACTS_DIR" not in fields_set
         ):
             self.FEATURE_ARTIFACTS_DIR = self.ARTIFACTS_DIR / "features"
+        if ("BASE_DIR" in fields_set or "ARTIFACTS_DIR" in fields_set) and (
+            "MODEL_ARTIFACTS_DIR" not in fields_set
+        ):
+            self.MODEL_ARTIFACTS_DIR = self.ARTIFACTS_DIR / "models"
         if "BASE_DIR" in fields_set and "REPORTS_DIR" not in fields_set:
             self.REPORTS_DIR = self.BASE_DIR / "reports"
         return self
@@ -125,6 +132,11 @@ class Settings(BaseSettings):
         ds = dataset or self.PRIMARY_DATASET
         return self.FEATURES_DATA_DIR / ds
 
+    def model_dataset_dir(self, dataset: DatasetName | None = None) -> Path:
+        """Return the trained model artifacts directory for a dataset."""
+        ds = dataset or self.PRIMARY_DATASET
+        return self.MODEL_ARTIFACTS_DIR / ds
+
     def ensure_directories(self, dataset: DatasetName | None = None) -> None:
         """Create required data and report directories if they do not exist."""
         self.DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -133,10 +145,12 @@ class Settings(BaseSettings):
         self.FEATURES_DATA_DIR.mkdir(parents=True, exist_ok=True)
         self.ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
         self.FEATURE_ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+        self.MODEL_ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
         self.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
         self.raw_dataset_dir(dataset).mkdir(parents=True, exist_ok=True)
         self.processed_dataset_dir(dataset).mkdir(parents=True, exist_ok=True)
         self.features_dataset_dir(dataset).mkdir(parents=True, exist_ok=True)
+        self.model_dataset_dir(dataset).mkdir(parents=True, exist_ok=True)
 
     def safe_dict(self) -> dict[str, Any]:
         """Return a dictionary safe for structured logging with secrets stripped."""
@@ -150,6 +164,7 @@ class Settings(BaseSettings):
             "FEATURES_DATA_DIR": str(self.FEATURES_DATA_DIR),
             "ARTIFACTS_DIR": str(self.ARTIFACTS_DIR),
             "FEATURE_ARTIFACTS_DIR": str(self.FEATURE_ARTIFACTS_DIR),
+            "MODEL_ARTIFACTS_DIR": str(self.MODEL_ARTIFACTS_DIR),
             "REPORTS_DIR": str(self.REPORTS_DIR),
             "DUCKDB_MEMORY_LIMIT": self.DUCKDB_MEMORY_LIMIT,
             "DUCKDB_THREADS": self.DUCKDB_THREADS,
