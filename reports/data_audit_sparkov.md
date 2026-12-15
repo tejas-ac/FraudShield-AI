@@ -1,17 +1,17 @@
 # FraudShield AI — Data Audit Report (`sparkov`)
 
-- **Generated (UTC):** `2026-12-14T15:51:33Z`
-- **Sample Mode:** `True`
+- **Generated (UTC):** `2026-12-15T09:39:45Z`
+- **Sample Mode:** `False`
 - **Temporal Leakage Assertion:** **PASS**
 
 ## 1. Ingestion & Hygiene Summary
 
 | Metric | Value |
 | :--- | ---: |
-| Raw Row Count | 5,003 |
-| Exact Duplicates Dropped | 3 |
-| Quarantined Rows (Total) | 4 |
-| Clean Rows Retained | 4,996 |
+| Raw Row Count | 1,852,394 |
+| Exact Duplicates Dropped | 0 |
+| Quarantined Rows (Total) | 0 |
+| Clean Rows Retained | 1,852,394 |
 
 ### Dropped Columns
 - **Dropped PII / Leaky Columns:** `first`, `last`, `street`, `trans_num`, `cc_num`
@@ -22,31 +22,31 @@
 | Quarantine Reason | Row Count |
 | :--- | ---: |
 | `null_target` | 0 |
-| `non_binary_target` | 1 |
+| `non_binary_target` | 0 |
 | `null_amount` | 0 |
-| `nan_amount` | 1 |
-| `inf_amount` | 1 |
-| `negative_amount` | 1 |
+| `nan_amount` | 0 |
+| `inf_amount` | 0 |
+| `negative_amount` | 0 |
 
 ## 2. Chronological Split Summary (70 / 15 / 15)
 
 | Split | Rows | % of Total | Start (UTC) | End (UTC) | Fraud Count | Fraud Rate (%) |
 | :--- | ---: | ---: | :--- | :--- | ---: | ---: |
-| `train` | 3,497 | 70.00% | 2019-01-01 00:00:00 UTC | 2019-01-13 23:06:40 UTC | 67 | 1.9159% |
-| `val` | 750 | 15.01% | 2019-01-13 23:15:51 UTC | 2019-01-16 06:40:54 UTC | 8 | 1.0667% |
-| `test` | 749 | 14.99% | 2019-01-16 06:46:57 UTC | 2019-01-18 13:35:40 UTC | 15 | 2.0027% |
+| `train` | 1,296,676 | 70.00% | 2019-01-01 00:00:18 UTC | 2020-06-21 12:14:25 UTC | 7,506 | 0.5789% |
+| `val` | 277,859 | 15.00% | 2020-06-21 12:14:33 UTC | 2020-10-03 00:59:48 UTC | 1,221 | 0.4394% |
+| `test` | 277,859 | 15.00% | 2020-10-03 00:59:59 UTC | 2020-12-31 23:59:34 UTC | 924 | 0.3325% |
 
 ### Temporal Leakage Verification
 - **Result:** **PASS**
-- `max(train.unix_time)` (`1547420800`) < `min(val.unix_time)` (`1547421351`): `True`
-- `max(val.unix_time)` (`1547620854`) < `min(test.unix_time)` (`1547621217`): `True`
+- `max(train.unix_time)` (`1592741665`) < `min(val.unix_time)` (`1592741673`): `True`
+- `max(val.unix_time)` (`1601686788`) < `min(test.unix_time)` (`1601686799`): `True`
 
 ## 3. Amount Distribution by Target Class
 
 | Class | Count | Min | Median | P95 | P99 | Max |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `target=0` | 4,906 | 0.97 | 32.97 | 150.00 | 301.41 | 738.08 |
-| `target=1` | 90 | 222.22 | 826.78 | 1,393.63 | 1,441.13 | 1,446.68 |
+| `target=0` | 1,842,743 | 1.00 | 47.24 | 189.59 | 484.91 | 28,948.90 |
+| `target=1` | 9,651 | 1.06 | 390.00 | 1,084.09 | 1,175.85 | 1,376.04 |
 
 ## 4. Null Counts per Column
 

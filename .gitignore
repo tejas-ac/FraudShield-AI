@@ -9,8 +9,14 @@ __pycache__/
 # Secrets
 .env
 
-# Lakehouse data
+# Lakehouse data & raw archives
 data/raw/
 data/processed/
+data/features/
+_duckdb_tmp/
+*.tmp
+*.zip
+*.csv
+archive*/
 *.db
 *.sqlite

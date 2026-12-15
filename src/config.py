@@ -70,7 +70,17 @@ class Settings(BaseSettings):
     PROCESSED_DATA_DIR: Path = Field(
         default_factory=lambda: _DEFAULT_BASE_DIR / "data" / "processed"
     )
+    FEATURES_DATA_DIR: Path = Field(
+        default_factory=lambda: _DEFAULT_BASE_DIR / "data" / "features"
+    )
+    ARTIFACTS_DIR: Path = Field(default_factory=lambda: _DEFAULT_BASE_DIR / "artifacts")
+    FEATURE_ARTIFACTS_DIR: Path = Field(
+        default_factory=lambda: _DEFAULT_BASE_DIR / "artifacts" / "features"
+    )
     REPORTS_DIR: Path = Field(default_factory=lambda: _DEFAULT_BASE_DIR / "reports")
+
+    DUCKDB_MEMORY_LIMIT: str = "4GB"
+    DUCKDB_THREADS: int = 4
 
     @model_validator(mode="after")
     def _resolve_directories(self) -> Settings:
@@ -86,6 +96,16 @@ class Settings(BaseSettings):
             "PROCESSED_DATA_DIR" not in fields_set
         ):
             self.PROCESSED_DATA_DIR = self.DATA_DIR / "processed"
+        if ("BASE_DIR" in fields_set or "DATA_DIR" in fields_set) and (
+            "FEATURES_DATA_DIR" not in fields_set
+        ):
+            self.FEATURES_DATA_DIR = self.DATA_DIR / "features"
+        if "BASE_DIR" in fields_set and "ARTIFACTS_DIR" not in fields_set:
+            self.ARTIFACTS_DIR = self.BASE_DIR / "artifacts"
+        if ("BASE_DIR" in fields_set or "ARTIFACTS_DIR" in fields_set) and (
+            "FEATURE_ARTIFACTS_DIR" not in fields_set
+        ):
+            self.FEATURE_ARTIFACTS_DIR = self.ARTIFACTS_DIR / "features"
         if "BASE_DIR" in fields_set and "REPORTS_DIR" not in fields_set:
             self.REPORTS_DIR = self.BASE_DIR / "reports"
         return self
@@ -100,14 +120,23 @@ class Settings(BaseSettings):
         ds = dataset or self.PRIMARY_DATASET
         return self.PROCESSED_DATA_DIR / ds
 
+    def features_dataset_dir(self, dataset: DatasetName | None = None) -> Path:
+        """Return the offline engineered features Parquet directory for a dataset."""
+        ds = dataset or self.PRIMARY_DATASET
+        return self.FEATURES_DATA_DIR / ds
+
     def ensure_directories(self, dataset: DatasetName | None = None) -> None:
         """Create required data and report directories if they do not exist."""
         self.DATA_DIR.mkdir(parents=True, exist_ok=True)
         self.RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
         self.PROCESSED_DATA_DIR.mkdir(parents=True, exist_ok=True)
+        self.FEATURES_DATA_DIR.mkdir(parents=True, exist_ok=True)
+        self.ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
+        self.FEATURE_ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
         self.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
         self.raw_dataset_dir(dataset).mkdir(parents=True, exist_ok=True)
         self.processed_dataset_dir(dataset).mkdir(parents=True, exist_ok=True)
+        self.features_dataset_dir(dataset).mkdir(parents=True, exist_ok=True)
 
     def safe_dict(self) -> dict[str, Any]:
         """Return a dictionary safe for structured logging with secrets stripped."""
@@ -118,7 +147,12 @@ class Settings(BaseSettings):
             "DATA_DIR": str(self.DATA_DIR),
             "RAW_DATA_DIR": str(self.RAW_DATA_DIR),
             "PROCESSED_DATA_DIR": str(self.PROCESSED_DATA_DIR),
+            "FEATURES_DATA_DIR": str(self.FEATURES_DATA_DIR),
+            "ARTIFACTS_DIR": str(self.ARTIFACTS_DIR),
+            "FEATURE_ARTIFACTS_DIR": str(self.FEATURE_ARTIFACTS_DIR),
             "REPORTS_DIR": str(self.REPORTS_DIR),
+            "DUCKDB_MEMORY_LIMIT": self.DUCKDB_MEMORY_LIMIT,
+            "DUCKDB_THREADS": self.DUCKDB_THREADS,
             "HAS_GEMINI_API_KEY": self.GEMINI_API_KEY is not None,
         }
 

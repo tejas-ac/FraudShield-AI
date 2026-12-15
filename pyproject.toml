@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "FraudShield AI - Million-row credit card fraud lakehouse"
 requires-python = ">=3.12"
 dependencies = [
+    "duckdb>=1.1.0",
     "polars>=1.0.0",
     "pydantic>=2.6.0",
     "pydantic-settings>=2.2.0",

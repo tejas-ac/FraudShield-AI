@@ -1,0 +1,293 @@
+{
+  "dataset": "sparkov",
+  "generated_at_utc": "2026-12-15T10:09:57Z",
+  "is_sample": false,
+  "feature_counts": {
+    "numeric_features": 42,
+    "categorical_features": 3,
+    "total_model_features": 45
+  },
+  "hygiene_verification": {
+    "status": "PASS",
+    "total_nulls": 0,
+    "total_nans": 0,
+    "total_infs": 0,
+    "splits": {
+      "train": {
+        "rows": 1296676,
+        "total_nulls": 0,
+        "total_nans": 0,
+        "total_infs": 0,
+        "non_zero_null_columns": {},
+        "non_zero_nan_columns": {},
+        "non_zero_inf_columns": {}
+      },
+      "val": {
+        "rows": 277859,
+        "total_nulls": 0,
+        "total_nans": 0,
+        "total_infs": 0,
+        "non_zero_null_columns": {},
+        "non_zero_nan_columns": {},
+        "non_zero_inf_columns": {}
+      },
+      "test": {
+        "rows": 277859,
+        "total_nulls": 0,
+        "total_nans": 0,
+        "total_infs": 0,
+        "non_zero_null_columns": {},
+        "non_zero_nan_columns": {},
+        "non_zero_inf_columns": {}
+      }
+    }
+  },
+  "top_15_features_by_separation": [
+    {
+      "feature": "amt_sum_1h",
+      "point_biserial_corr": 0.315327,
+      "abs_point_biserial_corr": 0.315327,
+      "mean_target_0": 12.235661,
+      "mean_target_1": 413.692351,
+      "median_target_0": 0.0,
+      "median_target_1": 0.0,
+      "mean_lift_ratio": 33.8104,
+      "rank": 1
+    },
+    {
+      "feature": "amt_sum_6h",
+      "point_biserial_corr": 0.311248,
+      "abs_point_biserial_corr": 0.311248,
+      "mean_target_0": 70.929627,
+      "mean_target_1": 956.536222,
+      "median_target_0": 9.12,
+      "median_target_1": 590.935,
+      "mean_lift_ratio": 13.4857,
+      "rank": 2
+    },
+    {
+      "feature": "amt_sum_24h",
+      "point_biserial_corr": 0.296998,
+      "abs_point_biserial_corr": 0.296998,
+      "mean_target_0": 265.633688,
+      "mean_target_1": 1923.935726,
+      "median_target_0": 171.14,
+      "median_target_1": 1674.155,
+      "mean_lift_ratio": 7.2428,
+      "rank": 3
+    },
+    {
+      "feature": "amt_mean_24h",
+      "point_biserial_corr": 0.26268,
+      "abs_point_biserial_corr": 0.26268,
+      "mean_target_0": 62.540244,
+      "mean_target_1": 425.71923,
+      "median_target_0": 50.565,
+      "median_target_1": 438.77025,
+      "mean_lift_ratio": 6.8071,
+      "rank": 4
+    },
+    {
+      "feature": "amt_max_1h",
+      "point_biserial_corr": 0.258363,
+      "abs_point_biserial_corr": 0.258363,
+      "mean_target_0": 11.575065,
+      "mean_target_1": 289.862093,
+      "median_target_0": 0.0,
+      "median_target_1": 0.0,
+      "mean_lift_ratio": 25.0419,
+      "rank": 5
+    },
+    {
+      "feature": "amt_mean_1h",
+      "point_biserial_corr": 0.253292,
+      "abs_point_biserial_corr": 0.253292,
+      "mean_target_0": 10.678118,
+      "mean_target_1": 257.021794,
+      "median_target_0": 0.0,
+      "median_target_1": 0.0,
+      "mean_lift_ratio": 24.07,
+      "rank": 6
+    },
+    {
+      "feature": "amt_mean_7d",
+      "point_biserial_corr": 0.233225,
+      "abs_point_biserial_corr": 0.233225,
+      "mean_target_0": 69.196329,
+      "mean_target_1": 213.549506,
+      "median_target_0": 60.821082,
+      "median_target_1": 175.553308,
+      "mean_lift_ratio": 3.0861,
+      "rank": 7
+    },
+    {
+      "feature": "amt_mean_6h",
+      "point_biserial_corr": 0.231968,
+      "abs_point_biserial_corr": 0.231968,
+      "mean_target_0": 38.867393,
+      "mean_target_1": 391.952602,
+      "median_target_0": 7.59,
+      "median_target_1": 308.995,
+      "mean_lift_ratio": 10.0844,
+      "rank": 8
+    },
+    {
+      "feature": "amount",
+      "point_biserial_corr": 0.219404,
+      "abs_point_biserial_corr": 0.219404,
+      "mean_target_0": 67.66706,
+      "mean_target_1": 531.320092,
+      "median_target_0": 47.28,
+      "median_target_1": 396.505,
+      "mean_lift_ratio": 7.852,
+      "rank": 9
+    },
+    {
+      "feature": "amt_max_6h",
+      "point_biserial_corr": 0.202727,
+      "abs_point_biserial_corr": 0.202727,
+      "mean_target_0": 54.461388,
+      "mean_target_1": 505.563553,
+      "median_target_0": 8.32,
+      "median_target_1": 356.59,
+      "mean_lift_ratio": 9.283,
+      "rank": 10
+    },
+    {
+      "feature": "prev_amount",
+      "point_biserial_corr": 0.192678,
+      "abs_point_biserial_corr": 0.192678,
+      "mean_target_0": 67.90247,
+      "mean_target_1": 474.769768,
+      "median_target_0": 47.26,
+      "median_target_1": 327.545,
+      "mean_lift_ratio": 6.9919,
+      "rank": 11
+    },
+    {
+      "feature": "amt_max_24h",
+      "point_biserial_corr": 0.157359,
+      "abs_point_biserial_corr": 0.157359,
+      "mean_target_0": 136.850419,
+      "mean_target_1": 746.339675,
+      "median_target_0": 90.7,
+      "median_target_1": 907.64,
+      "mean_lift_ratio": 5.4537,
+      "rank": 12
+    },
+    {
+      "feature": "log_amount",
+      "point_biserial_corr": 0.120439,
+      "abs_point_biserial_corr": 0.120439,
+      "mean_target_0": 3.521619,
+      "mean_target_1": 5.568741,
+      "median_target_0": 3.877017,
+      "median_target_1": 5.985203,
+      "mean_lift_ratio": 1.5813,
+      "rank": 13
+    },
+    {
+      "feature": "amt_sum_7d",
+      "point_biserial_corr": 0.086869,
+      "abs_point_biserial_corr": 0.086869,
+      "mean_target_0": 1744.7811,
+      "mean_target_1": 3341.058959,
+      "median_target_0": 1414.38,
+      "median_target_1": 3089.28,
+      "mean_lift_ratio": 1.9149,
+      "rank": 14
+    },
+    {
+      "feature": "txn_count_1h",
+      "point_biserial_corr": 0.080737,
+      "abs_point_biserial_corr": 0.080737,
+      "mean_target_0": 0.186689,
+      "mean_target_1": 0.678124,
+      "median_target_0": 0.0,
+      "median_target_1": 0.0,
+      "mean_lift_ratio": 3.6324,
+      "rank": 15
+    }
+  ],
+  "entity_risk_coverage": {
+    "available": true,
+    "global_prior_p0": 0.0057886472796596835,
+    "entities": {
+      "merchant": {
+        "val": {
+          "train_known_entities": 693,
+          "split_distinct_entities": 693,
+          "split_distinct_seen_in_train": 693,
+          "distinct_entity_coverage_pct": 100.0,
+          "distinct_entity_cold_start_pct": 0.0,
+          "total_transactions": 277859,
+          "seen_transactions": 277859,
+          "cold_start_transactions": 0,
+          "transaction_coverage_pct": 100.0,
+          "cold_start_fallback_rate_pct": 0.0
+        },
+        "test": {
+          "train_known_entities": 693,
+          "split_distinct_entities": 693,
+          "split_distinct_seen_in_train": 693,
+          "distinct_entity_coverage_pct": 100.0,
+          "distinct_entity_cold_start_pct": 0.0,
+          "total_transactions": 277859,
+          "seen_transactions": 277859,
+          "cold_start_transactions": 0,
+          "transaction_coverage_pct": 100.0,
+          "cold_start_fallback_rate_pct": 0.0
+        }
+      },
+      "category": {
+        "val": {
+          "train_known_entities": 14,
+          "split_distinct_entities": 14,
+          "split_distinct_seen_in_train": 14,
+          "distinct_entity_coverage_pct": 100.0,
+          "distinct_entity_cold_start_pct": 0.0,
+          "total_transactions": 277859,
+          "seen_transactions": 277859,
+          "cold_start_transactions": 0,
+          "transaction_coverage_pct": 100.0,
+          "cold_start_fallback_rate_pct": 0.0
+        },
+        "test": {
+          "train_known_entities": 14,
+          "split_distinct_entities": 14,
+          "split_distinct_seen_in_train": 14,
+          "distinct_entity_coverage_pct": 100.0,
+          "distinct_entity_cold_start_pct": 0.0,
+          "total_transactions": 277859,
+          "seen_transactions": 277859,
+          "cold_start_transactions": 0,
+          "transaction_coverage_pct": 100.0,
+          "cold_start_fallback_rate_pct": 0.0
+        }
+      }
+    }
+  },
+  "storage_and_runtime": {
+    "offline_build_runtime_seconds": 40.602,
+    "report_generation_seconds": 0.995,
+    "total_parquet_size_bytes": 247775838,
+    "total_parquet_size_mb": 236.297,
+    "parquet_files": {
+      "train": {
+        "path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\data\\features\\sparkov\\train_features.parquet",
+        "size_bytes": 176726961,
+        "size_mb": 168.54
+      },
+      "val": {
+        "path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\data\\features\\sparkov\\val_features.parquet",
+        "size_bytes": 35342297,
+        "size_mb": 33.705
+      },
+      "test": {
+        "path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\data\\features\\sparkov\\test_features.parquet",
+        "size_bytes": 35706580,
+        "size_mb": 34.052
+      }
+    }
+  }
+}

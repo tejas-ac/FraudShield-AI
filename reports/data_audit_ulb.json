@@ -1,0 +1,116 @@
+{
+  "dataset": "ulb",
+  "generated_at_utc": "2026-12-15T09:06:29Z",
+  "is_sample": false,
+  "raw_row_count": 284807,
+  "duplicates_dropped": 1081,
+  "quarantined_total": 0,
+  "quarantined_by_reason": {
+    "null_target": 0,
+    "non_binary_target": 0,
+    "null_amount": 0,
+    "nan_amount": 0,
+    "inf_amount": 0,
+    "negative_amount": 0
+  },
+  "clean_row_count": 283726,
+  "dropped_unnamed_columns": [],
+  "dropped_pii_or_leaky_columns": [],
+  "dropped_columns": [],
+  "splits": {
+    "train": {
+      "rows": 198609,
+      "pct_of_total": 70.0,
+      "start_utc": "1970-01-01 00:00:00 UTC",
+      "end_utc": "1970-01-02 12:55:06 UTC",
+      "min_unix_time": 0,
+      "max_unix_time": 132906,
+      "fraud_count": 366,
+      "fraud_rate_pct": 0.1843
+    },
+    "val": {
+      "rows": 42560,
+      "pct_of_total": 15.0,
+      "start_utc": "1970-01-02 12:55:07 UTC",
+      "end_utc": "1970-01-02 18:02:00 UTC",
+      "min_unix_time": 132907,
+      "max_unix_time": 151320,
+      "fraud_count": 55,
+      "fraud_rate_pct": 0.1292
+    },
+    "test": {
+      "rows": 42557,
+      "pct_of_total": 15.0,
+      "start_utc": "1970-01-02 18:02:01 UTC",
+      "end_utc": "1970-01-02 23:59:52 UTC",
+      "min_unix_time": 151321,
+      "max_unix_time": 172792,
+      "fraud_count": 52,
+      "fraud_rate_pct": 0.1222
+    }
+  },
+  "amount_distribution": {
+    "target=0": {
+      "count": 283253,
+      "min": 0.0,
+      "median": 22.0,
+      "p95": 365.0,
+      "p99": 1018.0576,
+      "max": 25691.16
+    },
+    "target=1": {
+      "count": 473,
+      "min": 0.0,
+      "median": 9.82,
+      "p95": 655.82,
+      "p99": 1364.1368,
+      "max": 2125.87
+    }
+  },
+  "null_counts": {
+    "event_timestamp": 0,
+    "unix_time": 0,
+    "amount": 0,
+    "target": 0,
+    "V1": 0,
+    "V2": 0,
+    "V3": 0,
+    "V4": 0,
+    "V5": 0,
+    "V6": 0,
+    "V7": 0,
+    "V8": 0,
+    "V9": 0,
+    "V10": 0,
+    "V11": 0,
+    "V12": 0,
+    "V13": 0,
+    "V14": 0,
+    "V15": 0,
+    "V16": 0,
+    "V17": 0,
+    "V18": 0,
+    "V19": 0,
+    "V20": 0,
+    "V21": 0,
+    "V22": 0,
+    "V23": 0,
+    "V24": 0,
+    "V25": 0,
+    "V26": 0,
+    "V27": 0,
+    "V28": 0
+  },
+  "temporal_leakage_assertion": "PASS",
+  "temporal_leakage_check": {
+    "status": "PASS",
+    "train_max_unix_time": 132906,
+    "val_min_unix_time": 132907,
+    "val_max_unix_time": 151320,
+    "test_min_unix_time": 151321,
+    "train_lt_val": true,
+    "val_lt_test": true,
+    "t_val_start": 132907,
+    "t_test_start": 151321
+  }
+}

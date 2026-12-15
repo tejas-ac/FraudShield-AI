@@ -1,0 +1,240 @@
+{
+  "dataset": "ulb",
+  "generated_at_utc": "2026-12-15T10:10:00Z",
+  "is_sample": false,
+  "feature_counts": {
+    "numeric_features": 46,
+    "categorical_features": 0,
+    "total_model_features": 46
+  },
+  "hygiene_verification": {
+    "status": "PASS",
+    "total_nulls": 0,
+    "total_nans": 0,
+    "total_infs": 0,
+    "splits": {
+      "train": {
+        "rows": 198609,
+        "total_nulls": 0,
+        "total_nans": 0,
+        "total_infs": 0,
+        "non_zero_null_columns": {},
+        "non_zero_nan_columns": {},
+        "non_zero_inf_columns": {}
+      },
+      "val": {
+        "rows": 42560,
+        "total_nulls": 0,
+        "total_nans": 0,
+        "total_infs": 0,
+        "non_zero_null_columns": {},
+        "non_zero_nan_columns": {},
+        "non_zero_inf_columns": {}
+      },
+      "test": {
+        "rows": 42557,
+        "total_nulls": 0,
+        "total_nans": 0,
+        "total_infs": 0,
+        "non_zero_null_columns": {},
+        "non_zero_nan_columns": {},
+        "non_zero_inf_columns": {}
+      }
+    }
+  },
+  "top_15_features_by_separation": [
+    {
+      "feature": "V17",
+      "point_biserial_corr": -0.368548,
+      "abs_point_biserial_corr": 0.368548,
+      "mean_target_0": 0.041055,
+      "mean_target_1": -7.534861,
+      "median_target_0": -0.033051,
+      "median_target_1": -6.290751,
+      "mean_lift_ratio": -183.53,
+      "rank": 1
+    },
+    {
+      "feature": "V14",
+      "point_biserial_corr": -0.31458,
+      "abs_point_biserial_corr": 0.31458,
+      "mean_target_0": 0.064661,
+      "mean_target_1": -7.003843,
+      "median_target_0": 0.076316,
+      "median_target_1": -6.764984,
+      "mean_lift_ratio": -108.3169,
+      "rank": 2
+    },
+    {
+      "feature": "V12",
+      "point_biserial_corr": -0.26549,
+      "abs_point_biserial_corr": 0.26549,
+      "mean_target_0": -0.058269,
+      "mean_target_1": -6.795425,
+      "median_target_0": 0.113577,
+      "median_target_1": -6.260392,
+      "mean_lift_ratio": 116.6218,
+      "rank": 3
+    },
+    {
+      "feature": "V10",
+      "point_biserial_corr": -0.243455,
+      "abs_point_biserial_corr": 0.243455,
+      "mean_target_0": -0.001106,
+      "mean_target_1": -6.11398,
+      "median_target_0": -0.099292,
+      "median_target_1": -4.925325,
+      "mean_lift_ratio": 5526.0436,
+      "rank": 4
+    },
+    {
+      "feature": "V3",
+      "point_biserial_corr": -0.230077,
+      "abs_point_biserial_corr": 0.230077,
+      "mean_target_0": 0.337429,
+      "mean_target_1": -7.368845,
+      "median_target_0": 0.494821,
+      "median_target_1": -4.868289,
+      "mean_lift_ratio": -21.8382,
+      "rank": 5
+    },
+    {
+      "feature": "V16",
+      "point_biserial_corr": -0.222214,
+      "abs_point_biserial_corr": 0.222214,
+      "mean_target_0": 0.004101,
+      "mean_target_1": -4.566838,
+      "median_target_0": 0.064061,
+      "median_target_1": -3.983137,
+      "mean_lift_ratio": -1113.5438,
+      "rank": 6
+    },
+    {
+      "feature": "V7",
+      "point_biserial_corr": -0.218576,
+      "abs_point_biserial_corr": 0.218576,
+      "mean_target_0": -0.037209,
+      "mean_target_1": -6.176627,
+      "median_target_0": -0.008527,
+      "median_target_1": -3.504942,
+      "mean_lift_ratio": 165.9987,
+      "rank": 7
+    },
+    {
+      "feature": "V11",
+      "point_biserial_corr": 0.163748,
+      "abs_point_biserial_corr": 0.163748,
+      "mean_target_0": 0.118913,
+      "mean_target_1": 4.084697,
+      "median_target_0": 0.063504,
+      "median_target_1": 3.779676,
+      "mean_lift_ratio": 34.3504,
+      "rank": 8
+    },
+    {
+      "feature": "V4",
+      "point_biserial_corr": 0.141771,
+      "abs_point_biserial_corr": 0.141771,
+      "mean_target_0": 0.064437,
+      "mean_target_1": 4.684202,
+      "median_target_0": 0.072024,
+      "median_target_1": 4.278835,
+      "mean_lift_ratio": 72.6945,
+      "rank": 9
+    },
+    {
+      "feature": "V18",
+      "point_biserial_corr": -0.132632,
+      "abs_point_biserial_corr": 0.132632,
+      "mean_target_0": -0.029603,
+      "mean_target_1": -2.622647,
+      "median_target_0": -0.035845,
+      "median_target_1": -2.205157,
+      "mean_lift_ratio": 88.5938,
+      "rank": 10
+    },
+    {
+      "feature": "V1",
+      "point_biserial_corr": -0.120946,
+      "abs_point_biserial_corr": 0.120946,
+      "mean_target_0": -0.089497,
+      "mean_target_1": -5.385486,
+      "median_target_0": -0.084045,
+      "median_target_1": -2.748245,
+      "mean_lift_ratio": 60.175,
+      "rank": 11
+    },
+    {
+      "feature": "V5",
+      "point_biserial_corr": -0.119399,
+      "abs_point_biserial_corr": 0.119399,
+      "mean_target_0": -0.102958,
+      "mean_target_1": -3.88203,
+      "median_target_0": -0.167663,
+      "median_target_1": -2.04605,
+      "mean_lift_ratio": 37.7051,
+      "rank": 12
+    },
+    {
+      "feature": "V2",
+      "point_biserial_corr": 0.105322,
+      "abs_point_biserial_corr": 0.105322,
+      "mean_target_0": -0.007789,
+      "mean_target_1": 3.960445,
+      "median_target_0": 0.078507,
+      "median_target_1": 2.836981,
+      "mean_lift_ratio": -508.4417,
+      "rank": 13
+    },
+    {
+      "feature": "V9",
+      "point_biserial_corr": -0.102673,
+      "abs_point_biserial_corr": 0.102673,
+      "mean_target_0": 0.011871,
+      "mean_target_1": -2.69745,
+      "median_target_0": -0.073942,
+      "median_target_1": -2.340313,
+      "mean_lift_ratio": -227.2292,
+      "rank": 14
+    },
+    {
+      "feature": "V6",
+      "point_biserial_corr": -0.049132,
+      "abs_point_biserial_corr": 0.049132,
+      "mean_target_0": 0.047842,
+      "mean_target_1": -1.454155,
+      "median_target_0": -0.219226,
+      "median_target_1": -1.416612,
+      "mean_lift_ratio": -30.3948,
+      "rank": 15
+    }
+  ],
+  "entity_risk_coverage": {
+    "available": false,
+    "global_prior_p0": 0.001842816790779874,
+    "entities": {}
+  },
+  "storage_and_runtime": {
+    "offline_build_runtime_seconds": null,
+    "report_generation_seconds": 0.283,
+    "total_parquet_size_bytes": 74993875,
+    "total_parquet_size_mb": 71.52,
+    "parquet_files": {
+      "train": {
+        "path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\data\\features\\ulb\\train_features.parquet",
+        "size_bytes": 52560009,
+        "size_mb": 50.125
+      },
+      "val": {
+        "path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\data\\features\\ulb\\val_features.parquet",
+        "size_bytes": 11187293,
+        "size_mb": 10.669
+      },
+      "test": {
+        "path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\data\\features\\ulb\\test_features.parquet",
+        "size_bytes": 11246573,
+        "size_mb": 10.726
+      }
+    }
+  }
+}

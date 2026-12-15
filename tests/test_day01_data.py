@@ -12,6 +12,7 @@ from pathlib import Path
 import polars as pl
 import pytest
 
+from scripts.check_dataset import check_datasets
 from src.config import Settings, StructuredJsonFormatter
 from src.data.ingest import build_arg_parser, compute_chronological_cutoffs, run_ingestion
 from src.data.schemas import PaySimAdapter, SparkovAdapter, ULBAdapter, hash_account_id
@@ -342,4 +343,22 @@ def test_cli_flags_and_insufficient_timestamps_guard() -> None:
     too_few_ts = pl.DataFrame({"unix_time": [1000, 2000], "len": [50, 50]})
     with pytest.raises(ValueError, match="at least 3 distinct unix_time"):
         compute_chronological_cutoffs(too_few_ts)
+
+
+def test_check_dataset_missing_and_present(tmp_path: Path) -> None:
+    """Verify scripts/check_dataset.py generates sparkov_sample/sample.csv when missing and inspects when present."""
+    settings = _make_test_settings(tmp_path)
+
+    # 1. Missing raw Sparkov CSVs -> generates sample.csv
+    status_missing = check_datasets(settings=settings, sample_rows=100)
+    assert status_missing["sparkov_ready"] is False
+    sample_path = tmp_path / "data" / "raw" / "sparkov_sample" / "sample.csv"
+    assert sample_path.exists()
+    assert pl.scan_csv(sample_path).select(pl.len()).collect().item() == 100
+
+    # 2. Present raw Sparkov CSVs -> lazily verifies headers and first 5 rows
+    _write_sparkov_fixtures(settings.raw_dataset_dir("sparkov"))
+    status_present = check_datasets(settings=settings, sample_rows=100)
+    assert status_present["sparkov_ready"] is True
+
 

@@ -281,11 +281,20 @@ def run_ingestion(
         except FileNotFoundError:
             if not sample:
                 raise
-            logger.info(
-                "Raw CSVs not found; generating deterministic synthetic sample",
-                extra={"dataset": dataset, "raw_dir": str(raw_dir)},
-            )
-            files = generate_synthetic_sample_files(dataset, raw_dir)
+            sample_dir = cfg.RAW_DATA_DIR / f"{dataset}_sample"
+            existing_sample_csvs = sorted(sample_dir.glob("*.csv")) if sample_dir.exists() else []
+            if existing_sample_csvs:
+                logger.info(
+                    "Raw CSVs not found; using existing synthetic sample CSVs",
+                    extra={"dataset": dataset, "sample_files": [str(p) for p in existing_sample_csvs]},
+                )
+                files = existing_sample_csvs
+            else:
+                logger.info(
+                    "Raw CSVs not found; generating deterministic synthetic sample",
+                    extra={"dataset": dataset, "sample_dir": str(sample_dir)},
+                )
+                files = generate_synthetic_sample_files(dataset, sample_dir)
 
     logger.info(
         "Starting dataset ingestion",
@@ -518,10 +527,16 @@ def run_ingestion(
         )
     finally:
         for temp_file in (staging_raw, staging_dedup, staging_clean_sorted):
-            if temp_file.exists():
+            try:
                 temp_file.unlink(missing_ok=True)
-        if staging_dir.exists() and not any(staging_dir.iterdir()):
-            staging_dir.rmdir()
+            except OSError:
+                pass
+        try:
+            if staging_dir.exists() and not any(staging_dir.iterdir()):
+                staging_dir.rmdir()
+        except OSError:
+            # Windows OneDrive/antivirus indexers may briefly hold a handle on _staging
+            pass
 
 
 def build_arg_parser() -> argparse.ArgumentParser:
