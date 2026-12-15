@@ -144,6 +144,8 @@ def compute_threshold_metrics(
         "false_positives": fp,
         "true_negatives": tn,
         "false_negatives": fn,
+        "FP": fp,
+        "FN": fn,
         "alert_rate": alert_rate,
     }
 

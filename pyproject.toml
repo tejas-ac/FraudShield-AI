@@ -4,8 +4,11 @@ version = "0.1.0"
 description = "FraudShield AI - Million-row credit card fraud lakehouse"
 requires-python = ">=3.12"
 dependencies = [
+    "catboost>=1.2.7",
     "duckdb>=1.1.0",
+    "imbalanced-learn>=0.12.0",
     "joblib>=1.4.0",
+    "lightgbm>=4.5.0",
     "numpy>=2.0.0",
     "polars>=1.0.0",
     "pydantic>=2.6.0",
@@ -14,6 +17,7 @@ dependencies = [
     "scipy>=1.13.0",
     "torch>=2.5.0",
     "tzdata>=2024.1",
+    "xgboost>=2.1.0",
 ]
 
 [project.optional-dependencies]
