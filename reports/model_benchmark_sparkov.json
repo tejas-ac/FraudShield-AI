@@ -1,6 +1,6 @@
 {
   "dataset": "sparkov",
-  "updated_at_utc": "2026-12-15T13:43:43Z",
+  "updated_at_utc": "2026-12-15T14:21:43Z",
   "models": {
     "logistic_regression_baseline": {
       "model_name": "logistic_regression_baseline",
@@ -180,59 +180,61 @@
     },
     "lightgbm_hybrid": {
       "model_name": "lightgbm_hybrid",
-      "logged_at_utc": "2026-12-15T13:36:15Z",
+      "logged_at_utc": "2026-12-15T14:12:46Z",
       "val_metrics": {
-        "pr_auc": 0.9818031858932402,
-        "roc_auc": 0.9991578950434928,
+        "pr_auc": 0.9815379612396591,
+        "roc_auc": 0.9991741662300299,
+        "brier_score": 0.0003354137700466119,
         "precision_at_50": 1.0,
         "precision_at_100": 1.0,
         "precision_at_500": 1.0,
-        "recall_at_fpr_1pct": 0.9901719901719902,
-        "threshold": 0.7369004378855801,
-        "precision": 0.9819897084048027,
-        "recall": 0.9377559377559378,
-        "f1": 0.9593632174277336,
-        "true_positives": 1145,
-        "false_positives": 21,
-        "true_negatives": 276617,
-        "false_negatives": 76,
-        "FP": 21,
-        "FN": 76,
-        "alert_rate": 0.00419637298054049,
+        "recall_at_fpr_1pct": 0.9893529893529893,
+        "threshold": 0.7691789781924775,
+        "precision": 0.9811158798283262,
+        "recall": 0.9361179361179361,
+        "f1": 0.9580888516345347,
+        "true_positives": 1143,
+        "false_positives": 22,
+        "true_negatives": 276616,
+        "false_negatives": 78,
+        "FP": 22,
+        "FN": 78,
+        "alert_rate": 0.004192774032872788,
         "support": 277859,
         "positives": 1221,
         "prevalence": 0.0043943151022640976,
-        "train_seconds": 173.41,
-        "single_row_inference_ms": 0.394
+        "train_seconds": 164.889,
+        "single_row_inference_ms": 1.3777
       },
       "test_metrics": {
-        "pr_auc": 0.9824661013856621,
-        "roc_auc": 0.9993942856392529,
+        "pr_auc": 0.9820333198358708,
+        "roc_auc": 0.9994300004916213,
+        "brier_score": 0.00022764424913494427,
         "precision_at_50": 1.0,
         "precision_at_100": 1.0,
         "precision_at_500": 1.0,
         "recall_at_fpr_1pct": 0.9913419913419913,
-        "threshold": 0.7369004378855801,
-        "precision": 0.9829157175398633,
-        "recall": 0.933982683982684,
-        "f1": 0.9578246392896781,
-        "true_positives": 863,
-        "false_positives": 15,
-        "true_negatives": 276920,
-        "false_negatives": 61,
-        "FP": 15,
-        "FN": 61,
-        "alert_rate": 0.0031598760522423244,
+        "threshold": 0.7691789781924775,
+        "precision": 0.981838819523269,
+        "recall": 0.9361471861471862,
+        "f1": 0.9584487534626038,
+        "true_positives": 865,
+        "false_positives": 16,
+        "true_negatives": 276919,
+        "false_negatives": 59,
+        "FP": 16,
+        "FN": 59,
+        "alert_rate": 0.00317067289524543,
         "support": 277859,
         "positives": 924,
         "prevalence": 0.0033254276449566147,
-        "train_seconds": 173.41,
-        "single_row_inference_ms": 0.394
+        "train_seconds": 164.889,
+        "single_row_inference_ms": 1.3777
       },
       "metadata": {
-        "train_seconds": 173.41,
-        "single_row_inference_ms": 0.394,
-        "best_iteration": 1275,
+        "train_seconds": 164.889,
+        "single_row_inference_ms": 1.3777,
+        "best_iteration": 1072,
         "artifact_path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\artifacts\\models\\sparkov\\lgbm_hybrid.txt",
         "is_sample": false,
         "feature_count": 47,
@@ -259,10 +261,11 @@
     },
     "xgboost_hybrid": {
       "model_name": "xgboost_hybrid",
-      "logged_at_utc": "2026-12-15T13:39:42Z",
+      "logged_at_utc": "2026-12-15T14:17:02Z",
       "val_metrics": {
         "pr_auc": 0.9824315753679577,
         "roc_auc": 0.9993603345384373,
+        "brier_score": 0.0003599334870464973,
         "precision_at_50": 1.0,
         "precision_at_100": 1.0,
         "precision_at_500": 1.0,
@@ -281,12 +284,13 @@
         "support": 277859,
         "positives": 1221,
         "prevalence": 0.0043943151022640976,
-        "train_seconds": 203.194,
-        "single_row_inference_ms": 1.4153
+        "train_seconds": 251.193,
+        "single_row_inference_ms": 1.6862
       },
       "test_metrics": {
         "pr_auc": 0.9816575109706407,
         "roc_auc": 0.9993625725385886,
+        "brier_score": 0.00027049042312552504,
         "precision_at_50": 1.0,
         "precision_at_100": 1.0,
         "precision_at_500": 1.0,
@@ -305,12 +309,12 @@
         "support": 277859,
         "positives": 924,
         "prevalence": 0.0033254276449566147,
-        "train_seconds": 203.194,
-        "single_row_inference_ms": 1.4153
+        "train_seconds": 251.193,
+        "single_row_inference_ms": 1.6862
       },
       "metadata": {
-        "train_seconds": 203.194,
-        "single_row_inference_ms": 1.4153,
+        "train_seconds": 251.193,
+        "single_row_inference_ms": 1.6862,
         "best_iteration": 957,
         "artifact_path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\artifacts\\models\\sparkov\\xgb_hybrid.ubj",
         "is_sample": false,
@@ -338,10 +342,11 @@
     },
     "catboost_hybrid": {
       "model_name": "catboost_hybrid",
-      "logged_at_utc": "2026-12-15T13:42:59Z",
+      "logged_at_utc": "2026-12-15T14:20:05Z",
       "val_metrics": {
         "pr_auc": 0.9735020409961676,
         "roc_auc": 0.9990673850881054,
+        "brier_score": 0.0018516487840977492,
         "precision_at_50": 1.0,
         "precision_at_100": 1.0,
         "precision_at_500": 1.0,
@@ -360,12 +365,13 @@
         "support": 277859,
         "positives": 1221,
         "prevalence": 0.0043943151022640976,
-        "train_seconds": 195.732,
-        "single_row_inference_ms": 0.696
+        "train_seconds": 182.008,
+        "single_row_inference_ms": 0.7264
       },
       "test_metrics": {
         "pr_auc": 0.9741860760129011,
         "roc_auc": 0.9987151133421919,
+        "brier_score": 0.001589363133283118,
         "precision_at_50": 1.0,
         "precision_at_100": 1.0,
         "precision_at_500": 1.0,
@@ -384,12 +390,12 @@
         "support": 277859,
         "positives": 924,
         "prevalence": 0.0033254276449566147,
-        "train_seconds": 195.732,
-        "single_row_inference_ms": 0.696
+        "train_seconds": 182.008,
+        "single_row_inference_ms": 0.7264
       },
       "metadata": {
-        "train_seconds": 195.732,
-        "single_row_inference_ms": 0.696,
+        "train_seconds": 182.008,
+        "single_row_inference_ms": 0.7264,
         "best_iteration": 373,
         "artifact_path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\artifacts\\models\\sparkov\\catboost_hybrid.cbm",
         "is_sample": false,
@@ -414,10 +420,11 @@
     },
     "lightgbm_smote_ablation": {
       "model_name": "lightgbm_smote_ablation",
-      "logged_at_utc": "2026-12-15T13:43:43Z",
+      "logged_at_utc": "2026-12-15T14:20:51Z",
       "val_metrics": {
         "pr_auc": 0.9641558812527088,
         "roc_auc": 0.9985137739531568,
+        "brier_score": 0.0005630752217765735,
         "precision_at_50": 1.0,
         "precision_at_100": 1.0,
         "precision_at_500": 1.0,
@@ -436,12 +443,13 @@
         "support": 277859,
         "positives": 1221,
         "prevalence": 0.0043943151022640976,
-        "train_seconds": 34.485,
-        "single_row_inference_ms": 0.257
+        "train_seconds": 36.687,
+        "single_row_inference_ms": 0.4501
       },
       "test_metrics": {
         "pr_auc": 0.9673318883505521,
         "roc_auc": 0.9976348865835569,
+        "brier_score": 0.00042755448223744027,
         "precision_at_50": 1.0,
         "precision_at_100": 1.0,
         "precision_at_500": 1.0,
@@ -460,12 +468,12 @@
         "support": 277859,
         "positives": 924,
         "prevalence": 0.0033254276449566147,
-        "train_seconds": 34.485,
-        "single_row_inference_ms": 0.257
+        "train_seconds": 36.687,
+        "single_row_inference_ms": 0.4501
       },
       "metadata": {
-        "train_seconds": 34.485,
-        "single_row_inference_ms": 0.257,
+        "train_seconds": 36.687,
+        "single_row_inference_ms": 0.4501,
         "best_iteration": 653,
         "artifact_path": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\artifacts\\models\\sparkov\\lgbm_smote_ablation.txt",
         "is_sample": false,
@@ -492,6 +500,110 @@
           "min_child_samples": 50,
           "scale_pos_weight": 1.0
         }
+      }
+    },
+    "calibrated_hybrid_ensemble": {
+      "model_name": "calibrated_hybrid_ensemble",
+      "logged_at_utc": "2026-12-15T14:21:43Z",
+      "val_metrics": {
+        "pr_auc": 0.982304754960446,
+        "roc_auc": 0.9994412212238396,
+        "brier_score": 0.00030932477151784915,
+        "precision_at_50": 1.0,
+        "precision_at_100": 1.0,
+        "precision_at_500": 1.0,
+        "recall_at_fpr_1pct": 0.9926289926289926,
+        "threshold": 0.49062594782608693,
+        "precision": 0.9787234042553191,
+        "recall": 0.9418509418509419,
+        "f1": 0.9599332220367278,
+        "true_positives": 1150,
+        "false_positives": 25,
+        "true_negatives": 276613,
+        "false_negatives": 71,
+        "FP": 25,
+        "FN": 71,
+        "alert_rate": 0.004228763509549808,
+        "support": 277859,
+        "positives": 1221,
+        "prevalence": 0.0043943151022640976,
+        "brier_score_before_calibration": 0.0003395115160187134,
+        "brier_score_in_sample": 0.00029404966101736807,
+        "single_row_inference_ms": 3.5309
+      },
+      "test_metrics": {
+        "pr_auc": 0.9832980369710508,
+        "roc_auc": 0.999410648270489,
+        "brier_score": 0.00022287080576793017,
+        "precision_at_50": 1.0,
+        "precision_at_100": 1.0,
+        "precision_at_500": 1.0,
+        "recall_at_fpr_1pct": 0.9913419913419913,
+        "threshold": 0.49062594782608693,
+        "precision": 0.9818799546998868,
+        "recall": 0.9383116883116883,
+        "f1": 0.9596015495296071,
+        "true_positives": 867,
+        "false_positives": 16,
+        "true_negatives": 276919,
+        "false_negatives": 57,
+        "FP": 16,
+        "FN": 57,
+        "alert_rate": 0.003177870790580834,
+        "support": 277859,
+        "positives": 924,
+        "prevalence": 0.0033254276449566147,
+        "brier_score_before_calibration": 0.0002450725100448061,
+        "single_row_inference_ms": 3.5309
+      },
+      "metadata": {
+        "is_sample": false,
+        "fit_seconds": 28.092,
+        "single_row_inference_ms": 3.5309,
+        "weights": {
+          "lgbm": 0.422191,
+          "xgb": 0.475515,
+          "catboost": 0.102294
+        },
+        "calibration_methods": {
+          "lgbm": "isotonic",
+          "xgb": "isotonic",
+          "catboost": "isotonic"
+        },
+        "oof_val_pr_auc_at_opt_weights": 0.982305,
+        "brier_summary": {
+          "val_before": 0.0003395115160187134,
+          "val_after_oof": 0.00030932477151784915,
+          "test_before": 0.0002450725100448061,
+          "test_after": 0.00022287080576793017
+        },
+        "per_booster_calibration": {
+          "lgbm": {
+            "val_raw_brier": 0.0003354,
+            "val_oof_isotonic_brier": 0.0003171,
+            "val_oof_platt_brier": 0.0003209,
+            "selected_oof_brier": 0.0003171,
+            "test_raw_brier": 0.0002276,
+            "test_calibrated_brier": 0.0002239
+          },
+          "xgb": {
+            "val_raw_brier": 0.0003599,
+            "val_oof_isotonic_brier": 0.0003163,
+            "val_oof_platt_brier": 0.000317,
+            "selected_oof_brier": 0.0003163,
+            "test_raw_brier": 0.0002705,
+            "test_calibrated_brier": 0.0002376
+          },
+          "catboost": {
+            "val_raw_brier": 0.0018516,
+            "val_oof_isotonic_brier": 0.0004374,
+            "val_oof_platt_brier": 0.0004378,
+            "selected_oof_brier": 0.0004374,
+            "test_raw_brier": 0.0015894,
+            "test_calibrated_brier": 0.0003338
+          }
+        },
+        "config_artifact": "C:\\Users\\ACER\\OneDrive\\Desktop\\credit card fraud\\artifacts\\models\\sparkov\\ensemble_config.joblib"
       }
     }
   }

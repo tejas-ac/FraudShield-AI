@@ -45,12 +45,12 @@ DEFAULT_CLIP_LOW = -10.0
 DEFAULT_CLIP_HIGH = 10.0
 
 
-def _set_deterministic_seeds(seed: int = 42) -> None:
+def _set_deterministic_seeds(seed: int = 42, *, seed_cuda: bool = True) -> None:
     """Pin Python, NumPy, and PyTorch random seeds for reproducible training."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    if torch.cuda.is_available():
+    if seed_cuda and torch.cuda.is_available():
         torch.cuda.manual_seed_all(seed)
 
 
@@ -359,10 +359,11 @@ def train_autoencoder(
     sample_train_rows: int = 60_000,
     sample_eval_rows: int = 15_000,
     seed: int = 42,
+    device_override: str | None = None,
     settings: Settings | None = None,
 ) -> AutoencoderRunResult:
     """Train unsupervised TabularAutoencoder, score all splits, and emit hybrid Parquet/schema."""
-    _set_deterministic_seeds(seed)
+    _set_deterministic_seeds(seed, seed_cuda=(device_override != "cpu"))
     cfg = settings or get_settings()
     cfg.ensure_directories(dataset)
 
@@ -386,7 +387,7 @@ def train_autoencoder(
         if not p.exists():
             raise FileNotFoundError(f"Missing Day 02 feature Parquet: {p}")
 
-    device = _select_training_device()
+    device = torch.device(device_override) if device_override is not None else _select_training_device()
     logger.info(
         "Starting unsupervised TabularAutoencoder training",
         extra={

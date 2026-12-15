@@ -12,6 +12,7 @@ import numpy as np
 from numpy.typing import ArrayLike, NDArray
 from sklearn.metrics import (
     average_precision_score,
+    brier_score_loss,
     confusion_matrix,
     precision_recall_curve,
     roc_auc_score,
@@ -166,6 +167,7 @@ def evaluate_predictions(
     ranking: dict[str, Any] = {
         "pr_auc": compute_pr_auc(yt, yp),
         "roc_auc": compute_roc_auc(yt, yp),
+        "brier_score": float(brier_score_loss(yt, np.clip(yp, 0.0, 1.0))),
         **compute_precision_at_ks(yt, yp, ks=ks),
         "recall_at_fpr_1pct": recall_at_fpr_target(yt, yp, max_fpr=max_fpr),
     }

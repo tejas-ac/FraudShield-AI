@@ -249,6 +249,7 @@ def _train_lightgbm(
     n_estimators: int = 1500,
     early_stopping_rounds: int = 50,
     random_state: int = 42,
+    latency_calls: int = 300,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], int, float, float]:
     """Train LightGBM with validation PR-AUC early stopping and save native .txt booster."""
     model = lgb.LGBMClassifier(
@@ -295,6 +296,7 @@ def _train_lightgbm(
     single_ms = _benchmark_single_row_ms(
         lambda row: float(booster.predict(row, num_iteration=best_iter)[0]),
         x_test,
+        n_calls=latency_calls,
     )
     return y_prob_val, y_prob_test, best_iter, train_seconds, single_ms
 
@@ -311,6 +313,7 @@ def _train_xgboost(
     n_estimators: int = 1500,
     early_stopping_rounds: int = 50,
     random_state: int = 42,
+    latency_calls: int = 300,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], int, float, float]:
     """Train histogram XGBoost with validation aucpr early stopping and save .ubj."""
     model = xgb.XGBClassifier(
@@ -348,6 +351,7 @@ def _train_xgboost(
     single_ms = _benchmark_single_row_ms(
         lambda row: float(booster.inplace_predict(row)[0]),
         x_test,
+        n_calls=latency_calls,
     )
     return y_prob_val, y_prob_test, best_iter, train_seconds, single_ms
 
@@ -363,6 +367,7 @@ def _train_catboost(
     iterations: int = 1500,
     early_stopping_rounds: int = 50,
     random_seed: int = 42,
+    latency_calls: int = 300,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], int, float, float]:
     """Train CatBoost with validation PRAUC early stopping and save native .cbm."""
     cb_train_dir = out_path.parent / "_catboost_info"
@@ -400,6 +405,7 @@ def _train_catboost(
         single_ms = _benchmark_single_row_ms(
             lambda row: float(model.predict_proba(row)[0, 1]),
             x_test,
+            n_calls=latency_calls,
         )
         return y_prob_val, y_prob_test, best_iter, train_seconds, single_ms
     finally:
@@ -418,6 +424,7 @@ def _train_smote_ablation(
     n_estimators: int = 1500,
     early_stopping_rounds: int = 50,
     random_state: int = 42,
+    latency_calls: int = 300,
 ) -> tuple[NDArray[np.float64], NDArray[np.float64], int, float, float, dict[str, int]]:
     """Run Chawla et al. (2002) SMOTE(0.1) ablation strictly on <=200k train subsample."""
     if x_train.shape[0] > max_subsample:
@@ -442,7 +449,8 @@ def _train_smote_ablation(
             random_state=random_state,
             k_neighbors=k_neighbors,
         )
-        x_res_raw, y_res_raw = smote.fit_resample(np.nan_to_num(x_sub, copy=False), y_sub)
+        x_clean = x_sub if np.all(np.isfinite(x_sub)) else np.nan_to_num(x_sub, copy=True)
+        x_res_raw, y_res_raw = smote.fit_resample(x_clean, y_sub)
         x_res = np.asarray(x_res_raw, dtype=np.float32)
         y_res = np.asarray(y_res_raw, dtype=np.int8)
     else:
@@ -460,6 +468,7 @@ def _train_smote_ablation(
         n_estimators=n_estimators,
         early_stopping_rounds=early_stopping_rounds,
         random_state=random_state,
+        latency_calls=latency_calls,
     )
     stats = {
         "subsample_rows": int(x_sub.shape[0]),
@@ -506,6 +515,7 @@ def train_boosters(
     early_stopping_rounds: int = 50,
     sample_train_rows: int = 80_000,
     sample_eval_rows: int = 20_000,
+    latency_benchmark_calls: int = 300,
     settings: Settings | None = None,
 ) -> BoosterSuiteResult:
     """Train LightGBM, XGBoost, CatBoost (plus optional SMOTE ablation) on hybrid splits."""
@@ -629,6 +639,7 @@ def train_boosters(
         out_path=lgbm_path,
         n_estimators=n_estimators,
         early_stopping_rounds=early_stopping_rounds,
+        latency_calls=latency_benchmark_calls,
     )
     trained_models["lightgbm_hybrid"] = _evaluate_and_log_booster(
         model_name="lightgbm_hybrid",
@@ -673,6 +684,7 @@ def train_boosters(
         out_path=xgb_path,
         n_estimators=n_estimators,
         early_stopping_rounds=early_stopping_rounds,
+        latency_calls=latency_benchmark_calls,
     )
     trained_models["xgboost_hybrid"] = _evaluate_and_log_booster(
         model_name="xgboost_hybrid",
@@ -716,6 +728,7 @@ def train_boosters(
         out_path=cb_path,
         iterations=n_estimators,
         early_stopping_rounds=early_stopping_rounds,
+        latency_calls=latency_benchmark_calls,
     )
     trained_models["catboost_hybrid"] = _evaluate_and_log_booster(
         model_name="catboost_hybrid",
@@ -757,6 +770,7 @@ def train_boosters(
             out_path=smote_path,
             n_estimators=n_estimators,
             early_stopping_rounds=early_stopping_rounds,
+            latency_calls=latency_benchmark_calls,
         )
         trained_models["lightgbm_smote_ablation"] = _evaluate_and_log_booster(
             model_name="lightgbm_smote_ablation",
