@@ -186,30 +186,6 @@
       </div>
     </header>
 
-    <!-- Global KPI Row -->
-    <section class="kpi-grid">
-      <div class="card">
-        <div class="kpi-label">Ensemble PR-AUC</div>
-        <div class="kpi-val mono" id="kpi-prauc">—</div>
-        <div class="kpi-sub" id="kpi-split-sub">Untouched Sparkov Test Split</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Fraud Capture Rate</div>
-        <div class="kpi-val mono" id="kpi-capture">—</div>
-        <div class="kpi-sub">3-Tier Review + Block Policy</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Est. Test Savings</div>
-        <div class="kpi-val mono" style="color:var(--emerald);" id="kpi-savings">—</div>
-        <div class="kpi-sub" id="kpi-savings-sub">Illustrative INR Cost Matrix</div>
-      </div>
-      <div class="card">
-        <div class="kpi-label">Last Score Latency</div>
-        <div class="kpi-val mono" style="color:var(--indigo);" id="kpi-latency">3.53 ms</div>
-        <div class="kpi-sub">Single-Thread CPU Fast Path</div>
-      </div>
-    </section>
-
     <!-- TAB 1: LIVE SIMULATOR -->
     <section id="tab-simulator" class="tab-pane active">
       <div class="grid-12">
@@ -422,7 +398,6 @@
         });
         document.getElementById("ulb-privacy-note").style.display = isUlb ? "block" : "none";
         document.getElementById("lbl-amount").textContent = isUlb ? "Amount (EUR)" : "Amount (USD)";
-        document.getElementById("kpi-split-sub").textContent = `Untouched ${ds.toUpperCase()} Test Split`;
         await Promise.all([loadAnalytics(), loadDemoSamples()]);
       });
     });
@@ -443,17 +418,8 @@
       const data = await res.json();
       state.analytics = data;
 
-      const bench = data.model_benchmark?.models || {};
-      const champ = bench.calibrated_hybrid_ensemble?.test_metrics;
-      if (champ) {
-        document.getElementById("kpi-prauc").textContent = Number(champ.pr_auc).toFixed(4);
-      }
-
       const pol = data.decision_policy;
       if (pol) {
-        document.getElementById("kpi-capture").textContent = fmtPct(pol.test.fraud_capture_rate, 2);
-        document.getElementById("kpi-savings").textContent = fmtINR(pol.test.estimated_savings_inr);
-        document.getElementById("kpi-savings-sub").textContent = `${pol.test.savings_pct.toFixed(2)}% reduction vs baseline`;
         document.getElementById("policy-cutoffs-text").textContent =
           `review=${pol.thresholds.review_threshold.toFixed(5)} · block=${pol.thresholds.block_threshold.toFixed(5)}`;
         document.getElementById("policy-tbody").innerHTML = ["val", "test"].map((s) => {
@@ -658,7 +624,6 @@
       });
       const out = await res.json();
 
-      document.getElementById("kpi-latency").textContent = out.latency_ms.toFixed(2) + " ms";
       const badge = document.getElementById("score-decision-badge");
       badge.textContent = out.decision;
       badge.className = `badge badge-${out.decision}`;

@@ -20,6 +20,7 @@ def test_web_ui_served_at_root(api_client: TestClient) -> None:  # noqa: F811
     assert "/reports/export.csv" in html
     assert "api-status" not in html
     assert "GEMINI AI FRAUD COPILOT" not in html
+    assert '<section class="kpi-grid">' not in html
     for endpoint in ("/score", "/alerts", "/analytics/summary", "/demo-samples"):
         assert endpoint in html
 
