@@ -163,3 +163,20 @@ pytest
 - Exact deduplication, quarantine classification, and Markdown/JSON audit report generation
 - Strict chronological splitting with tie-breaking at the 70% and 85% boundaries
 - CLI argument defaults and the minimum distinct-timestamp (`>= 3`) guard
+
+## Days 02–08 Architecture & Serving
+
+- **Day 02 — Feature Engineering (`src/features/`):** DuckDB out-of-core offline builder (`offline_builder.py`) and sub-millisecond `OnlineFeatureTransformer` (`online_transformer.py`) with strict trailing velocity, Haversine travel velocity, and train-only APATE entity risk.
+- **Day 03 — Baseline & Unsupervised Anomaly Detection (`src/models/`):** Linear baseline (`baseline.py`) and PyTorch `TabularAutoencoder` (`autoencoder.py`) producing `ae_anomaly_score` and `ae_anomaly_zscore`.
+- **Day 04 — Calibrated Hybrid Ensemble (`src/models/`):** LightGBM, XGBoost, and CatBoost (`train_boosters.py`) with validation-only Isotonic calibration and simplex blending (`ensemble.py` -> **0.9833 Test PR-AUC**), served via `FraudEnsembleScorer` (`inference.py`).
+- **Day 05 — Decision Policy, TreeSHAP & PSI Drift:** Cost-sensitive 3-tier `APPROVE`/`REVIEW`/`BLOCK` optimizer (`threshold_optimizer.py`), real-time TreeSHAP explainer (`explainer.py`), and PSI drift baseline (`drift.py`).
+- **Day 06–07 — FastAPI, Persistence & Gemini Copilot (`src/api/`, `src/db/`, `src/copilot/`):** REST endpoints (`/score`, `/alerts`, `/alerts/{id}/review`, `/analytics/summary`, `/demo-samples`, `/copilot/explain`) backed by SQLAlchemy and `FraudCopilot` (`gemini-2.5-flash` with deterministic fallback).
+- **Day 08 — Executive Radar Web UI (`src/web/index.html`):** Clean sharp-square SaaS dashboard served directly at `GET /`.
+
+### Launch the Web Dashboard & API
+
+```powershell
+.\.venv\Scripts\uvicorn.exe src.api.main:app --host 127.0.0.1 --port 8000
+```
+
+Open **http://127.0.0.1:8000** (or **http://127.0.0.1:8000/docs** for interactive OpenAPI docs).
