@@ -13,3 +13,4 @@ scipy>=1.13.0
 torch>=2.5.0
 tzdata>=2024.1
 xgboost>=2.1.0
+shap>=0.54

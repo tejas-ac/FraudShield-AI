@@ -1,0 +1,7 @@
+artifacts/** -text
+*.txt.model -text
+*.parquet binary
+*.ubj binary
+*.cbm binary
+*.pt binary
+*.joblib binary

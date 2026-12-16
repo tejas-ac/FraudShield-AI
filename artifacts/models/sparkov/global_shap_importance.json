@@ -1,0 +1,299 @@
+{
+  "dataset": "sparkov",
+  "explained_model": "lightgbm_hybrid",
+  "split": "val",
+  "rows": 5000,
+  "fraud_rows": 1221,
+  "legit_rows": 3779,
+  "base_value": -24.552204383558816,
+  "additivity_check": {
+    "passed": true,
+    "max_abs_error": 2.007283228522283e-13,
+    "rows": 200
+  },
+  "features": [
+    {
+      "rank": 1,
+      "feature": "amount",
+      "label": "Transaction Amount",
+      "mean_abs_shap": 3.7993274721634114
+    },
+    {
+      "rank": 2,
+      "feature": "category",
+      "label": "Merchant Category",
+      "mean_abs_shap": 1.7881823763811484
+    },
+    {
+      "rank": 3,
+      "feature": "hour_cos",
+      "label": "Hour Cos",
+      "mean_abs_shap": 1.000086544090488
+    },
+    {
+      "rank": 4,
+      "feature": "city_pop",
+      "label": "City Population",
+      "mean_abs_shap": 0.9634050524428731
+    },
+    {
+      "rank": 5,
+      "feature": "prev_amount",
+      "label": "Previous Transaction Amount",
+      "mean_abs_shap": 0.9501591669239239
+    },
+    {
+      "rank": 6,
+      "feature": "amt_mean_24h",
+      "label": "Amt Mean 24H",
+      "mean_abs_shap": 0.9185031395380191
+    },
+    {
+      "rank": 7,
+      "feature": "txn_hour",
+      "label": "Transaction Hour",
+      "mean_abs_shap": 0.8923740409382402
+    },
+    {
+      "rank": 8,
+      "feature": "ae_anomaly_score",
+      "label": "Autoencoder Behavioural Anomaly Score",
+      "mean_abs_shap": 0.8136597397500646
+    },
+    {
+      "rank": 9,
+      "feature": "category_fraud_rate",
+      "label": "Category Historical Fraud Rate",
+      "mean_abs_shap": 0.7689467074611
+    },
+    {
+      "rank": 10,
+      "feature": "cardholder_age",
+      "label": "Cardholder Age",
+      "mean_abs_shap": 0.7642009750615403
+    },
+    {
+      "rank": 11,
+      "feature": "amt_sum_24h",
+      "label": "Amt Sum 24H",
+      "mean_abs_shap": 0.7456031492780426
+    },
+    {
+      "rank": 12,
+      "feature": "log_amount",
+      "label": "Log Transaction Amount",
+      "mean_abs_shap": 0.7148888789217897
+    },
+    {
+      "rank": 13,
+      "feature": "ae_anomaly_zscore",
+      "label": "Autoencoder Anomaly Z-Score",
+      "mean_abs_shap": 0.6451901359452362
+    },
+    {
+      "rank": 14,
+      "feature": "txn_count_7d",
+      "label": "Txn Count 7D",
+      "mean_abs_shap": 0.5839131540866814
+    },
+    {
+      "rank": 15,
+      "feature": "hour_sin",
+      "label": "Hour Sin",
+      "mean_abs_shap": 0.571844259912287
+    },
+    {
+      "rank": 16,
+      "feature": "amt_max_24h",
+      "label": "Amt Max 24H",
+      "mean_abs_shap": 0.5113818534064547
+    },
+    {
+      "rank": 17,
+      "feature": "seconds_since_last_txn",
+      "label": "Seconds Since Last Transaction",
+      "mean_abs_shap": 0.46761637113874105
+    },
+    {
+      "rank": 18,
+      "feature": "amt_max_7d",
+      "label": "Amt Max 7D",
+      "mean_abs_shap": 0.4609138077793804
+    },
+    {
+      "rank": 19,
+      "feature": "amt_mean_7d",
+      "label": "Amt Mean 7D",
+      "mean_abs_shap": 0.45123880064251953
+    },
+    {
+      "rank": 20,
+      "feature": "amt_max_6h",
+      "label": "Amt Max 6H",
+      "mean_abs_shap": 0.38978266010240903
+    },
+    {
+      "rank": 21,
+      "feature": "txn_count_6h",
+      "label": "Txn Count 6H",
+      "mean_abs_shap": 0.2876490026261918
+    },
+    {
+      "rank": 22,
+      "feature": "amt_diff_from_prev",
+      "label": "Amount Change vs. Previous Txn",
+      "mean_abs_shap": 0.2790993277026159
+    },
+    {
+      "rank": 23,
+      "feature": "merchant_fraud_rate",
+      "label": "Merchant Historical Fraud Rate",
+      "mean_abs_shap": 0.2640045702584686
+    },
+    {
+      "rank": 24,
+      "feature": "amt_to_7d_mean_ratio",
+      "label": "Amount vs. 7d User Average",
+      "mean_abs_shap": 0.23075197191689067
+    },
+    {
+      "rank": 25,
+      "feature": "gender",
+      "label": "Cardholder Gender",
+      "mean_abs_shap": 0.201822227464544
+    },
+    {
+      "rank": 26,
+      "feature": "merchant_txn_count_24h",
+      "label": "Merchant Txn Volume (24h)",
+      "mean_abs_shap": 0.1953511017899683
+    },
+    {
+      "rank": 27,
+      "feature": "implied_travel_speed_kmh",
+      "label": "Implied Travel Speed (km/h)",
+      "mean_abs_shap": 0.19335037618848674
+    },
+    {
+      "rank": 28,
+      "feature": "amt_sum_7d",
+      "label": "Amt Sum 7D",
+      "mean_abs_shap": 0.17863209227910753
+    },
+    {
+      "rank": 29,
+      "feature": "amt_to_24h_mean_ratio",
+      "label": "Amount vs. 24h User Average",
+      "mean_abs_shap": 0.17069033940512074
+    },
+    {
+      "rank": 30,
+      "feature": "txn_count_24h",
+      "label": "Txn Count 24H",
+      "mean_abs_shap": 0.16553604648050532
+    },
+    {
+      "rank": 31,
+      "feature": "home_to_merch_km",
+      "label": "Home-to-Merchant Distance (km)",
+      "mean_abs_shap": 0.14168121709155027
+    },
+    {
+      "rank": 32,
+      "feature": "amt_mean_6h",
+      "label": "Amt Mean 6H",
+      "mean_abs_shap": 0.14055492169903863
+    },
+    {
+      "rank": 33,
+      "feature": "state",
+      "label": "Cardholder State",
+      "mean_abs_shap": 0.13848343574768315
+    },
+    {
+      "rank": 34,
+      "feature": "amt_sum_6h",
+      "label": "Amt Sum 6H",
+      "mean_abs_shap": 0.1320732529772151
+    },
+    {
+      "rank": 35,
+      "feature": "dow_cos",
+      "label": "Dow Cos",
+      "mean_abs_shap": 0.12919237236094006
+    },
+    {
+      "rank": 36,
+      "feature": "prev_merch_to_curr_merch_km",
+      "label": "Distance from Previous Merchant (km)",
+      "mean_abs_shap": 0.11080354623151896
+    },
+    {
+      "rank": 37,
+      "feature": "txn_dayofweek",
+      "label": "Txn Dayofweek",
+      "mean_abs_shap": 0.10724322251542094
+    },
+    {
+      "rank": 38,
+      "feature": "dow_sin",
+      "label": "Dow Sin",
+      "mean_abs_shap": 0.1036494464179645
+    },
+    {
+      "rank": 39,
+      "feature": "amt_max_1h",
+      "label": "Amt Max 1H",
+      "mean_abs_shap": 0.08111404222476487
+    },
+    {
+      "rank": 40,
+      "feature": "txn_count_1h",
+      "label": "Txn Count 1H",
+      "mean_abs_shap": 0.06732369742935637
+    },
+    {
+      "rank": 41,
+      "feature": "is_night_txn",
+      "label": "Night-Time Transaction (00-06h)",
+      "mean_abs_shap": 0.061409120067341144
+    },
+    {
+      "rank": 42,
+      "feature": "amt_sum_1h",
+      "label": "Amt Sum 1H",
+      "mean_abs_shap": 0.06049172814404078
+    },
+    {
+      "rank": 43,
+      "feature": "amt_mean_1h",
+      "label": "Amt Mean 1H",
+      "mean_abs_shap": 0.04069309319867969
+    },
+    {
+      "rank": 44,
+      "feature": "is_new_merchant_for_user",
+      "label": "New Merchant for Cardholder",
+      "mean_abs_shap": 0.03145017845885255
+    },
+    {
+      "rank": 45,
+      "feature": "is_weekend",
+      "label": "Weekend Transaction",
+      "mean_abs_shap": 0.009384041443556191
+    },
+    {
+      "rank": 46,
+      "feature": "amount_cents_is_round",
+      "label": "Round-Dollar Amount Flag",
+      "mean_abs_shap": 0.0032141578263157255
+    },
+    {
+      "rank": 47,
+      "feature": "is_first_txn",
+      "label": "First Transaction for Card",
+      "mean_abs_shap": 0.00014993414460473206
+    }
+  ],
+  "runtime_seconds": 25.554
+}

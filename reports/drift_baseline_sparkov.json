@@ -1,0 +1,481 @@
+{
+  "dataset": "sparkov",
+  "is_sample": false,
+  "generated_at_utc": "2026-12-15T18:10:31Z",
+  "bands": {
+    "STABLE": "<0.10",
+    "MODERATE_DRIFT": "0.10-0.25",
+    "SIGNIFICANT_DRIFT": ">=0.25"
+  },
+  "train_vs_val": {
+    "features": [
+      {
+        "feature": "category_fraud_rate",
+        "psi": 1.24536,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "is_new_merchant_for_user",
+        "psi": 0.433086,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "merchant_fraud_rate",
+        "psi": 0.184108,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "txn_dayofweek",
+        "psi": 0.053924,
+        "status": "STABLE"
+      },
+      {
+        "feature": "dow_sin",
+        "psi": 0.053924,
+        "status": "STABLE"
+      },
+      {
+        "feature": "dow_cos",
+        "psi": 0.053924,
+        "status": "STABLE"
+      },
+      {
+        "feature": "txn_count_7d",
+        "psi": 0.036014,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_sum_7d",
+        "psi": 0.02331,
+        "status": "STABLE"
+      },
+      {
+        "feature": "ae_anomaly_score",
+        "psi": 0.022456,
+        "status": "STABLE"
+      },
+      {
+        "feature": "ae_anomaly_zscore",
+        "psi": 0.022456,
+        "status": "STABLE"
+      },
+      {
+        "feature": "is_weekend",
+        "psi": 0.021619,
+        "status": "STABLE"
+      },
+      {
+        "feature": "merchant_txn_count_24h",
+        "psi": 0.017814,
+        "status": "STABLE"
+      },
+      {
+        "feature": "txn_count_24h",
+        "psi": 0.010708,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_max_7d",
+        "psi": 0.007781,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_sum_24h",
+        "psi": 0.007598,
+        "status": "STABLE"
+      },
+      {
+        "feature": "cardholder_age",
+        "psi": 0.006507,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_max_24h",
+        "psi": 0.005569,
+        "status": "STABLE"
+      },
+      {
+        "feature": "seconds_since_last_txn",
+        "psi": 0.005052,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_mean_24h",
+        "psi": 0.004843,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_mean_7d",
+        "psi": 0.003393,
+        "status": "STABLE"
+      },
+      {
+        "feature": "implied_travel_speed_kmh",
+        "psi": 0.003162,
+        "status": "STABLE"
+      },
+      {
+        "feature": "txn_count_6h",
+        "psi": 0.002757,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_sum_6h",
+        "psi": 0.002227,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_max_6h",
+        "psi": 0.002165,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_mean_6h",
+        "psi": 0.002156,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_to_24h_mean_ratio",
+        "psi": 0.001593,
+        "status": "STABLE"
+      },
+      {
+        "feature": "txn_count_1h",
+        "psi": 0.000355,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_to_7d_mean_ratio",
+        "psi": 0.000194,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_mean_1h",
+        "psi": 0.000165,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_max_1h",
+        "psi": 0.000149,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_sum_1h",
+        "psi": 0.000145,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_diff_from_prev",
+        "psi": 8.6e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amount",
+        "psi": 7e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "log_amount",
+        "psi": 7e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "prev_amount",
+        "psi": 6.5e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "hour_sin",
+        "psi": 5.4e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "city_pop",
+        "psi": 4.3e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "hour_cos",
+        "psi": 4.3e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "txn_hour",
+        "psi": 4.1e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "prev_merch_to_curr_merch_km",
+        "psi": 1.6e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "home_to_merch_km",
+        "psi": 1.3e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "is_night_txn",
+        "psi": 2e-06,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amount_cents_is_round",
+        "psi": 0.0,
+        "status": "STABLE"
+      },
+      {
+        "feature": "is_first_txn",
+        "psi": 0.0,
+        "status": "STABLE"
+      }
+    ],
+    "summary": {
+      "STABLE": 41,
+      "MODERATE_DRIFT": 1,
+      "SIGNIFICANT_DRIFT": 2
+    },
+    "max_psi": 1.24536
+  },
+  "train_vs_test": {
+    "features": [
+      {
+        "feature": "category_fraud_rate",
+        "psi": 1.246991,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "is_new_merchant_for_user",
+        "psi": 0.566445,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "txn_count_7d",
+        "psi": 0.202074,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "merchant_fraud_rate",
+        "psi": 0.179533,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "merchant_txn_count_24h",
+        "psi": 0.16857,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "txn_count_24h",
+        "psi": 0.123021,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "amt_sum_7d",
+        "psi": 0.118475,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "amt_sum_24h",
+        "psi": 0.07531,
+        "status": "STABLE"
+      },
+      {
+        "feature": "txn_dayofweek",
+        "psi": 0.055477,
+        "status": "STABLE"
+      },
+      {
+        "feature": "dow_sin",
+        "psi": 0.055477,
+        "status": "STABLE"
+      },
+      {
+        "feature": "dow_cos",
+        "psi": 0.055477,
+        "status": "STABLE"
+      },
+      {
+        "feature": "txn_count_6h",
+        "psi": 0.054158,
+        "status": "STABLE"
+      },
+      {
+        "feature": "seconds_since_last_txn",
+        "psi": 0.038416,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_sum_6h",
+        "psi": 0.038109,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_max_24h",
+        "psi": 0.036653,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_max_6h",
+        "psi": 0.031255,
+        "status": "STABLE"
+      },
+      {
+        "feature": "implied_travel_speed_kmh",
+        "psi": 0.030765,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_max_7d",
+        "psi": 0.028494,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_mean_6h",
+        "psi": 0.027895,
+        "status": "STABLE"
+      },
+      {
+        "feature": "is_weekend",
+        "psi": 0.022278,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_mean_24h",
+        "psi": 0.021289,
+        "status": "STABLE"
+      },
+      {
+        "feature": "ae_anomaly_score",
+        "psi": 0.013464,
+        "status": "STABLE"
+      },
+      {
+        "feature": "ae_anomaly_zscore",
+        "psi": 0.013464,
+        "status": "STABLE"
+      },
+      {
+        "feature": "txn_count_1h",
+        "psi": 0.013399,
+        "status": "STABLE"
+      },
+      {
+        "feature": "cardholder_age",
+        "psi": 0.009813,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_mean_7d",
+        "psi": 0.009102,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_sum_1h",
+        "psi": 0.008402,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_max_1h",
+        "psi": 0.008235,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_mean_1h",
+        "psi": 0.00792,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_to_24h_mean_ratio",
+        "psi": 0.006249,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_to_7d_mean_ratio",
+        "psi": 0.000566,
+        "status": "STABLE"
+      },
+      {
+        "feature": "city_pop",
+        "psi": 9.4e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amount",
+        "psi": 7.1e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "log_amount",
+        "psi": 7.1e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "prev_amount",
+        "psi": 5.7e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_diff_from_prev",
+        "psi": 5.7e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "txn_hour",
+        "psi": 3.7e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "prev_merch_to_curr_merch_km",
+        "psi": 3.2e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "home_to_merch_km",
+        "psi": 2.8e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "hour_cos",
+        "psi": 2.6e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "hour_sin",
+        "psi": 2.2e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "is_night_txn",
+        "psi": 1e-06,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amount_cents_is_round",
+        "psi": 0.0,
+        "status": "STABLE"
+      },
+      {
+        "feature": "is_first_txn",
+        "psi": 0.0,
+        "status": "STABLE"
+      }
+    ],
+    "summary": {
+      "STABLE": 37,
+      "MODERATE_DRIFT": 5,
+      "SIGNIFICANT_DRIFT": 2
+    },
+    "max_psi": 1.246991
+  },
+  "score_drift_val_vs_test": {
+    "feature": "fraud_prob",
+    "psi": 0.005946,
+    "status": "STABLE"
+  },
+  "rows": {
+    "train": 1296676,
+    "val": 277859,
+    "test": 277859
+  },
+  "runtime_seconds": 9.075
+}

@@ -1,0 +1,69 @@
+{
+  "dataset": "sparkov",
+  "model": "calibrated_hybrid_ensemble",
+  "is_sample": false,
+  "thresholds": {
+    "review_threshold": 0.006224533011193684,
+    "block_threshold": 0.0958590639216375
+  },
+  "cost_config": {
+    "investigation_cost_inr": 150.0,
+    "false_block_friction_inr": 300.0,
+    "fraud_recovery_rate_on_review": 0.85,
+    "currency_conversion_factor": 84.0,
+    "max_daily_review_rate": 0.05
+  },
+  "selection": {
+    "split": "val",
+    "objective": "max_savings_pct",
+    "review_threshold": 0.006224533011193684,
+    "block_threshold": 0.0958590639216375,
+    "val_savings_pct": 99.2839112154736,
+    "candidates": 16332
+  },
+  "val": {
+    "rows": 277859,
+    "tier_counts": {
+      "APPROVE": 275260,
+      "REVIEW": 1226,
+      "BLOCK": 1373
+    },
+    "fraud_by_tier": {
+      "APPROVE": 14,
+      "REVIEW": 17,
+      "BLOCK": 1190
+    },
+    "fraud_total": 1221,
+    "review_rate": 0.004412309840602608,
+    "fraud_capture_rate": 0.9885339885339886,
+    "block_only_fraud_capture_rate": 0.9746109746109746,
+    "false_block_rate": 0.0006615143255807228,
+    "baseline_cost_inr": 54598205.76,
+    "policy_cost_inr": 390971.62799999997,
+    "estimated_savings_inr": 54207234.132,
+    "savings_pct": 99.28391121547362
+  },
+  "test": {
+    "rows": 277859,
+    "tier_counts": {
+      "APPROVE": 275709,
+      "REVIEW": 1095,
+      "BLOCK": 1055
+    },
+    "fraud_by_tier": {
+      "APPROVE": 9,
+      "REVIEW": 18,
+      "BLOCK": 897
+    },
+    "fraud_total": 924,
+    "review_rate": 0.003940847696133651,
+    "fraud_capture_rate": 0.9902597402597403,
+    "block_only_fraud_capture_rate": 0.9707792207792207,
+    "false_block_rate": 0.0005705309910267753,
+    "baseline_cost_inr": 40601067.36,
+    "policy_cost_inr": 383649.99600000004,
+    "estimated_savings_inr": 40217417.364,
+    "savings_pct": 99.05507411271171
+  },
+  "runtime_seconds": 4.74
+}

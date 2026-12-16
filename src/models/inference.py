@@ -27,6 +27,8 @@ from src.config import DatasetName, Settings, get_logger, get_settings
 from src.features.online_transformer import OnlineFeatureTransformer, RecentHistoryStore
 from src.models.autoencoder import AutoencoderScorer
 from src.models.ensemble import PlattCalibrator
+from src.models.explainer import FraudShapExplainer
+from src.models.threshold_optimizer import apply_decision_policy
 
 logger = get_logger(__name__)
 
@@ -121,6 +123,10 @@ class FraudEnsembleScorer:
         self.unknown_category_code = int(unknown_category_code)
         self.imputation_fallbacks = imputation_fallbacks
         self._categorical_set = frozenset(categorical_features)
+        self.decision_policy: dict[str, Any] = {
+            "thresholds": {"review_threshold": self.threshold, "block_threshold": self.threshold}
+        }
+        self.explainer: FraudShapExplainer | None = None
 
     @classmethod
     def load(
@@ -226,9 +232,22 @@ class FraudEnsembleScorer:
             imputation_fallbacks=fallbacks,
         )
 
+        policy_path = resolved_dir / "decision_policy.json"
+        if policy_path.exists():
+            import json
+
+            scorer.decision_policy = json.loads(policy_path.read_text(encoding="utf-8"))
+        else:
+            logger.warning(
+                "decision_policy.json missing; using ensemble threshold for review and block",
+                extra={"path": str(policy_path)},
+            )
+        scorer.explainer = FraudShapExplainer.from_lgbm(lgbm_booster, list(scorer.feature_names))
+
         # Warm up single-row C++ execution paths once at load time
         dummy = np.zeros((1, len(scorer.feature_names)), dtype=np.float32)
         _ = scorer._predict_raw_boosters(dummy)
+        _ = scorer.explainer.explain_single(dummy)
 
         logger.info(
             "Loaded FraudEnsembleScorer ready for low-latency serving",
@@ -302,6 +321,7 @@ class FraudEnsembleScorer:
         self,
         feature_dict: dict[str, Any],
         t_start: float,
+        explain: bool = True,
     ) -> dict[str, Any]:
         """Shared scoring core used by both `predict_from_features` and `predict_raw_transaction`."""
         raw_ae = feature_dict.get("ae_anomaly_score")
@@ -332,8 +352,20 @@ class FraudEnsembleScorer:
         )
         fraud_prob = min(1.0, max(0.0, float(blended)))
         latency_ms = round((time.perf_counter() - t_start) * 1000.0, 4)
+        th = self.decision_policy["thresholds"]
+        explanation = (
+            self.explainer.explain_single(x_row, feature_dict)
+            if (explain and self.explainer is not None)
+            else None
+        )
 
         return {
+            "decision": apply_decision_policy(fraud_prob, self.decision_policy),
+            "thresholds": {
+                "review": float(th["review_threshold"]),
+                "block": float(th["block_threshold"]),
+            },
+            "explanation": explanation,
             "fraud_prob": fraud_prob,
             "is_fraud_alert": bool(fraud_prob >= self.threshold),
             "decision_threshold": self.threshold,
@@ -352,16 +384,19 @@ class FraudEnsembleScorer:
             "latency_ms": latency_ms,
         }
 
-    def predict_from_features(self, feature_dict: dict[str, Any]) -> dict[str, Any]:
+    def predict_from_features(
+        self, feature_dict: dict[str, Any], explain: bool = True
+    ) -> dict[str, Any]:
         """Score an engineered feature dictionary returning calibrated ensemble + component scores."""
         t0 = time.perf_counter()
-        return self._score_feature_dict_internal(feature_dict, t_start=t0)
+        return self._score_feature_dict_internal(feature_dict, t_start=t0, explain=explain)
 
     def predict_raw_transaction(
         self,
         txn: dict[str, Any],
         user_history: list[dict[str, Any]] | None = None,
         merchant_recent_count_24h: int = 0,
+        explain: bool = True,
     ) -> dict[str, Any]:
         """Score a raw live transaction end-to-end (Day 02 features -> Day 03 AE -> Day 04 ensemble)."""
         t0 = time.perf_counter()
@@ -370,4 +405,4 @@ class FraudEnsembleScorer:
             user_history=user_history,
             merchant_recent_count_24h=merchant_recent_count_24h,
         )
-        return self._score_feature_dict_internal(online_features, t_start=t0)
+        return self._score_feature_dict_internal(online_features, t_start=t0, explain=explain)
