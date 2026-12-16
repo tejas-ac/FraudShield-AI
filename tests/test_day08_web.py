@@ -15,6 +15,7 @@ def test_web_ui_served_at_root(api_client: TestClient) -> None:  # noqa: F811
     html = res.text
     assert "FraudShield AI" in html
     assert "border-radius: 0px !important" in html
+    assert 'id="f-mlat" type="number" step="any"' in html
     for endpoint in ("/score", "/alerts", "/analytics/summary", "/demo-samples", "/copilot/explain"):
         assert endpoint in html
 
