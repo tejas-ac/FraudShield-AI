@@ -183,10 +183,6 @@
           <button class="nav-btn active ds-btn" data-ds="sparkov" style="border:none;border-right:1px solid var(--border);padding:6px 10px;font-size:12px;">SPARKOV (1.85M)</button>
           <button class="nav-btn ds-btn" data-ds="ulb" style="border:none;padding:6px 10px;font-size:12px;">ULB (284K)</button>
         </div>
-        <div class="status-pill mono" id="api-status">
-          <span class="dot" id="api-dot"></span>
-          <span id="api-status-text">Checking API...</span>
-        </div>
       </div>
     </header>
 
@@ -283,15 +279,6 @@
               <span class="mono" style="font-size:11px;color:var(--muted);" id="shap-latency">Margin + Base</span>
             </div>
             <div id="shap-bars" style="font-size:12px;color:var(--muted);">Click "Score Live Transaction" to inspect feature attributions.</div>
-          </div>
-
-          <div class="copilot-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-              <strong style="font-size:12px;text-transform:uppercase;letter-spacing:0.04em;color:var(--indigo);">Gemini AI Fraud Copilot</strong>
-              <span class="mono" style="font-size:11px;color:var(--indigo);" id="copilot-provider">ready</span>
-            </div>
-            <div id="copilot-summary" style="font-size:13px;margin-bottom:8px;">Score a transaction to generate an AI investigation summary and recommended analyst action.</div>
-            <div id="copilot-action" style="background:#FFFFFF;border:1px solid var(--indigo);padding:8px 10px;font-size:12px;font-weight:600;display:none;"></div>
           </div>
         </div>
       </div>
@@ -441,26 +428,15 @@
     });
 
     // Navigation
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
+    document.querySelectorAll(".nav-btn[data-tab]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".nav-btn[data-tab]").forEach((b) => b.classList.remove("active"));
         document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
         btn.classList.add("active");
         document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
         if (btn.dataset.tab === "alerts") loadAlerts();
       });
     });
-
-    async function checkHealth() {
-      try {
-        const res = await fetch("/health");
-        const data = await res.json();
-        document.getElementById("api-status-text").textContent = `${data.dataset.toUpperCase()} · ${data.model_loaded ? "READY" : "LOADING"}`;
-      } catch {
-        document.getElementById("api-dot").style.background = "var(--crimson)";
-        document.getElementById("api-status-text").textContent = "API OFFLINE";
-      }
-    }
 
     async function loadAnalytics() {
       const res = await fetch(`/analytics/summary?dataset=${encodeURIComponent(state.dataset)}`);
@@ -697,20 +673,6 @@
         document.getElementById("shap-latency").textContent = `SHAP ${out.explanation.explain_latency_ms.toFixed(2)} ms`;
       }
       renderShapBars(document.getElementById("shap-bars"), out.explanation);
-
-      // Call Gemini Copilot automatically
-      document.getElementById("copilot-provider").textContent = "analyzing...";
-      const copRes = await fetch("/copilot/explain", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ transaction: payload, scoring_result: out }),
-      });
-      const cop = await copRes.json();
-      document.getElementById("copilot-provider").textContent = cop.provider;
-      document.getElementById("copilot-summary").textContent = cop.summary;
-      const actEl = document.getElementById("copilot-action");
-      actEl.style.display = "block";
-      actEl.textContent = "Recommended Action: " + cop.recommended_action;
     };
 
     async function loadAlerts() {
@@ -746,10 +708,6 @@
           <div><strong>Amount:</strong> <span class="mono">$${a.amount.toFixed(2)}</span> · <strong>Prob:</strong> <span class="mono">${fmtPct(a.fraud_prob, 2)}</span></div>
         </div>
         <div id="alert-shap-slot" style="margin-bottom:12px;"></div>
-        <div style="margin-bottom:10px;">
-          <button class="btn" id="btn-alert-copilot" style="width:100%;">Generate Gemini Copilot Brief</button>
-          <div id="alert-copilot-out" class="copilot-box" style="margin-top:8px;display:none;font-size:12px;"></div>
-        </div>
         <div class="field" style="margin-bottom:10px;">
           <label>Analyst Note</label>
           <textarea id="analyst-note" rows="2" placeholder="Enter verification notes...">${a.analyst_note || ""}</textarea>
@@ -760,17 +718,6 @@
         </div>
       `;
       renderShapBars(document.getElementById("alert-shap-slot"), a.explanation);
-      document.getElementById("btn-alert-copilot").onclick = async () => {
-        const res = await fetch("/copilot/explain", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ transaction_id: a.transaction_id }),
-        });
-        const cop = await res.json();
-        const box = document.getElementById("alert-copilot-out");
-        box.style.display = "block";
-        box.innerHTML = `<strong>${cop.provider}:</strong> ${cop.summary}<br/><em>Action: ${cop.recommended_action}</em>`;
-      };
     };
 
     window.submitVerdict = async (txnId, status) => {
@@ -786,7 +733,6 @@
     document.getElementById("btn-refresh-alerts").onclick = loadAlerts;
     document.getElementById("alert-filter").onchange = loadAlerts;
 
-    checkHealth();
     loadAnalytics();
     loadDemoSamples();
   </script>

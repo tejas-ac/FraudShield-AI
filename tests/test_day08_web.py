@@ -18,7 +18,9 @@ def test_web_ui_served_at_root(api_client: TestClient) -> None:  # noqa: F811
     assert 'id="f-mlat" type="number" step="any"' in html
     assert "ULB (284K)" in html
     assert "/reports/export.csv" in html
-    for endpoint in ("/score", "/alerts", "/analytics/summary", "/demo-samples", "/copilot/explain"):
+    assert "api-status" not in html
+    assert "GEMINI AI FRAUD COPILOT" not in html
+    for endpoint in ("/score", "/alerts", "/analytics/summary", "/demo-samples"):
         assert endpoint in html
 
 

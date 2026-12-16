@@ -24,6 +24,7 @@ def api_client(day04_fixture_env: dict[str, Any], tmp_path: Path) -> TestClient:
 
     app.state.settings = day04_fixture_env["cfg"]
     app.state.scorer = day04_fixture_env["scorer"]
+    app.state.scorers = {"sparkov": day04_fixture_env["scorer"]}
     app.state.db_session_factory = session_factory
     with TestClient(app) as client:
         yield client
