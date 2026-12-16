@@ -1,0 +1,305 @@
+{
+  "dataset": "ulb",
+  "explained_model": "lightgbm_hybrid",
+  "split": "val",
+  "rows": 5000,
+  "fraud_rows": 55,
+  "legit_rows": 4945,
+  "base_value": -6.10741247780296,
+  "additivity_check": {
+    "passed": true,
+    "max_abs_error": 1.0658141036401503e-14,
+    "rows": 200
+  },
+  "features": [
+    {
+      "rank": 1,
+      "feature": "V14",
+      "label": "V14",
+      "mean_abs_shap": 0.40145754930039385
+    },
+    {
+      "rank": 2,
+      "feature": "V4",
+      "label": "V4",
+      "mean_abs_shap": 0.18827890414382004
+    },
+    {
+      "rank": 3,
+      "feature": "V12",
+      "label": "V12",
+      "mean_abs_shap": 0.17684513603837976
+    },
+    {
+      "rank": 4,
+      "feature": "amount",
+      "label": "Transaction Amount",
+      "mean_abs_shap": 0.16068974263099248
+    },
+    {
+      "rank": 5,
+      "feature": "ae_anomaly_score",
+      "label": "Autoencoder Behavioural Anomaly Score",
+      "mean_abs_shap": 0.12649231717104106
+    },
+    {
+      "rank": 6,
+      "feature": "global_amt_mean_6h",
+      "label": "Global Amt Mean 6H",
+      "mean_abs_shap": 0.10477103473592399
+    },
+    {
+      "rank": 7,
+      "feature": "V10",
+      "label": "V10",
+      "mean_abs_shap": 0.09941628622804173
+    },
+    {
+      "rank": 8,
+      "feature": "global_txn_count_6h",
+      "label": "Global Txn Count 6H",
+      "mean_abs_shap": 0.08139148421930732
+    },
+    {
+      "rank": 9,
+      "feature": "V3",
+      "label": "V3",
+      "mean_abs_shap": 0.08030533990504354
+    },
+    {
+      "rank": 10,
+      "feature": "V2",
+      "label": "V2",
+      "mean_abs_shap": 0.07165797948562204
+    },
+    {
+      "rank": 11,
+      "feature": "V24",
+      "label": "V24",
+      "mean_abs_shap": 0.06476712425545124
+    },
+    {
+      "rank": 12,
+      "feature": "V21",
+      "label": "V21",
+      "mean_abs_shap": 0.06426676487060543
+    },
+    {
+      "rank": 13,
+      "feature": "V11",
+      "label": "V11",
+      "mean_abs_shap": 0.06329582348318213
+    },
+    {
+      "rank": 14,
+      "feature": "V13",
+      "label": "V13",
+      "mean_abs_shap": 0.04554967917523313
+    },
+    {
+      "rank": 15,
+      "feature": "V5",
+      "label": "V5",
+      "mean_abs_shap": 0.043021457205479015
+    },
+    {
+      "rank": 16,
+      "feature": "global_txn_count_1h",
+      "label": "Global Txn Count 1H",
+      "mean_abs_shap": 0.040642075058878034
+    },
+    {
+      "rank": 17,
+      "feature": "V22",
+      "label": "V22",
+      "mean_abs_shap": 0.03772184535338539
+    },
+    {
+      "rank": 18,
+      "feature": "V9",
+      "label": "V9",
+      "mean_abs_shap": 0.034650379295307884
+    },
+    {
+      "rank": 19,
+      "feature": "V7",
+      "label": "V7",
+      "mean_abs_shap": 0.03212682278526603
+    },
+    {
+      "rank": 20,
+      "feature": "V23",
+      "label": "V23",
+      "mean_abs_shap": 0.030497382576443625
+    },
+    {
+      "rank": 21,
+      "feature": "V28",
+      "label": "V28",
+      "mean_abs_shap": 0.030309265504995107
+    },
+    {
+      "rank": 22,
+      "feature": "V27",
+      "label": "V27",
+      "mean_abs_shap": 0.023029610683146594
+    },
+    {
+      "rank": 23,
+      "feature": "V19",
+      "label": "V19",
+      "mean_abs_shap": 0.0161651772640046
+    },
+    {
+      "rank": 24,
+      "feature": "amt_to_global_24h_mean_ratio",
+      "label": "Amt To Global 24H Mean Ratio",
+      "mean_abs_shap": 0.008369864473594014
+    },
+    {
+      "rank": 25,
+      "feature": "V26",
+      "label": "V26",
+      "mean_abs_shap": 0.004551853662458736
+    },
+    {
+      "rank": 26,
+      "feature": "V17",
+      "label": "V17",
+      "mean_abs_shap": 0.002146735774211649
+    },
+    {
+      "rank": 27,
+      "feature": "V1",
+      "label": "V1",
+      "mean_abs_shap": 8.394847317294562e-18
+    },
+    {
+      "rank": 28,
+      "feature": "V16",
+      "label": "V16",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 29,
+      "feature": "V15",
+      "label": "V15",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 30,
+      "feature": "V20",
+      "label": "V20",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 31,
+      "feature": "V6",
+      "label": "V6",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 32,
+      "feature": "V8",
+      "label": "V8",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 33,
+      "feature": "is_weekend",
+      "label": "Weekend Transaction",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 34,
+      "feature": "txn_dayofweek",
+      "label": "Txn Dayofweek",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 35,
+      "feature": "txn_hour",
+      "label": "Transaction Hour",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 36,
+      "feature": "V25",
+      "label": "V25",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 37,
+      "feature": "V18",
+      "label": "V18",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 38,
+      "feature": "is_night_txn",
+      "label": "Night-Time Transaction (00-06h)",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 39,
+      "feature": "hour_cos",
+      "label": "Hour Cos",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 40,
+      "feature": "hour_sin",
+      "label": "Hour Sin",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 41,
+      "feature": "amount_cents_is_round",
+      "label": "Round-Dollar Amount Flag",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 42,
+      "feature": "log_amount",
+      "label": "Log Transaction Amount",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 43,
+      "feature": "dow_cos",
+      "label": "Dow Cos",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 44,
+      "feature": "dow_sin",
+      "label": "Dow Sin",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 45,
+      "feature": "global_txn_count_24h",
+      "label": "Global Txn Count 24H",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 46,
+      "feature": "global_amt_mean_1h",
+      "label": "Global Amt Mean 1H",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 47,
+      "feature": "global_amt_mean_24h",
+      "label": "Global Amt Mean 24H",
+      "mean_abs_shap": 0.0
+    },
+    {
+      "rank": 48,
+      "feature": "ae_anomaly_zscore",
+      "label": "Autoencoder Anomaly Z-Score",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "runtime_seconds": 0.116
+}

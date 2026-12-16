@@ -5,15 +5,20 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
+
+from src.config import DatasetName
 
 
 class ScoreTransactionRequest(BaseModel):
-    """Raw transaction payload for real-time fraud scoring."""
+    """Raw transaction payload for real-time fraud scoring (Sparkov or ULB)."""
 
-    account_id: str = Field(..., min_length=1)
-    merchant: str = Field(..., min_length=1)
-    category: str = Field(..., min_length=1)
+    model_config = ConfigDict(extra="allow")
+
+    dataset: DatasetName | None = None
+    account_id: str = "ulb_anon"
+    merchant: str = "ULB Anonymized Merchant"
+    category: str = "ulb_pca"
     amount: float = Field(..., ge=0.0)
     unix_time: int = Field(..., ge=0)
     lat: float = 0.0

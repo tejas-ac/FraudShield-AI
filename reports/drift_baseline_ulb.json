@@ -1,0 +1,521 @@
+{
+  "dataset": "ulb",
+  "is_sample": false,
+  "generated_at_utc": "2026-12-16T08:48:08Z",
+  "bands": {
+    "STABLE": "<0.10",
+    "MODERATE_DRIFT": "0.10-0.25",
+    "SIGNIFICANT_DRIFT": ">=0.25"
+  },
+  "train_vs_val": {
+    "features": [
+      {
+        "feature": "global_amt_mean_24h",
+        "psi": 11.352952,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_txn_count_24h",
+        "psi": 11.269283,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "txn_dayofweek",
+        "psi": 10.741736,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "dow_sin",
+        "psi": 10.741736,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "dow_cos",
+        "psi": 10.741736,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_amt_mean_6h",
+        "psi": 10.634471,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "txn_hour",
+        "psi": 8.823957,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_txn_count_6h",
+        "psi": 8.194932,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_amt_mean_1h",
+        "psi": 7.055758,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "hour_sin",
+        "psi": 5.715963,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_txn_count_1h",
+        "psi": 5.648777,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "hour_cos",
+        "psi": 4.879899,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "is_night_txn",
+        "psi": 1.41934,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "ae_anomaly_score",
+        "psi": 1.158189,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "ae_anomaly_zscore",
+        "psi": 1.158189,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V1",
+        "psi": 0.937905,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V3",
+        "psi": 0.777099,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V28",
+        "psi": 0.534072,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V11",
+        "psi": 0.327139,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V25",
+        "psi": 0.219882,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V15",
+        "psi": 0.206976,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V12",
+        "psi": 0.191125,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V22",
+        "psi": 0.171271,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V5",
+        "psi": 0.151156,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V24",
+        "psi": 0.115814,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V21",
+        "psi": 0.115558,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V23",
+        "psi": 0.115011,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V4",
+        "psi": 0.104674,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V26",
+        "psi": 0.103513,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V7",
+        "psi": 0.078381,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V14",
+        "psi": 0.063703,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V8",
+        "psi": 0.059416,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V20",
+        "psi": 0.056941,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V6",
+        "psi": 0.055457,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V9",
+        "psi": 0.048588,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V13",
+        "psi": 0.048117,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V27",
+        "psi": 0.045117,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V10",
+        "psi": 0.035697,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V17",
+        "psi": 0.031998,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V18",
+        "psi": 0.024638,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V2",
+        "psi": 0.020835,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V19",
+        "psi": 0.017704,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V16",
+        "psi": 0.003892,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_to_global_24h_mean_ratio",
+        "psi": 0.003889,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amount",
+        "psi": 0.002608,
+        "status": "STABLE"
+      },
+      {
+        "feature": "log_amount",
+        "psi": 0.002608,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amount_cents_is_round",
+        "psi": 5.7e-05,
+        "status": "STABLE"
+      },
+      {
+        "feature": "is_weekend",
+        "psi": 0.0,
+        "status": "STABLE"
+      }
+    ],
+    "summary": {
+      "STABLE": 19,
+      "MODERATE_DRIFT": 10,
+      "SIGNIFICANT_DRIFT": 19
+    },
+    "max_psi": 11.352952
+  },
+  "train_vs_test": {
+    "features": [
+      {
+        "feature": "global_amt_mean_24h",
+        "psi": 12.433844,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "txn_dayofweek",
+        "psi": 10.741736,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "dow_sin",
+        "psi": 10.741736,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "dow_cos",
+        "psi": 10.741736,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_txn_count_24h",
+        "psi": 9.595591,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "txn_hour",
+        "psi": 8.534865,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_amt_mean_1h",
+        "psi": 7.545418,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_txn_count_6h",
+        "psi": 6.723314,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "hour_cos",
+        "psi": 6.631743,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "hour_sin",
+        "psi": 6.469181,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_amt_mean_6h",
+        "psi": 6.122371,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "ae_anomaly_score",
+        "psi": 3.996985,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "ae_anomaly_zscore",
+        "psi": 3.996985,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "global_txn_count_1h",
+        "psi": 3.796949,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "is_night_txn",
+        "psi": 1.41934,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V1",
+        "psi": 1.013902,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V3",
+        "psi": 0.753455,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V28",
+        "psi": 0.53447,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V11",
+        "psi": 0.341418,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V25",
+        "psi": 0.286318,
+        "status": "SIGNIFICANT_DRIFT"
+      },
+      {
+        "feature": "V15",
+        "psi": 0.219945,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V12",
+        "psi": 0.219623,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V5",
+        "psi": 0.16717,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V22",
+        "psi": 0.163778,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V4",
+        "psi": 0.149003,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V26",
+        "psi": 0.146482,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V24",
+        "psi": 0.134167,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V23",
+        "psi": 0.13376,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V21",
+        "psi": 0.100464,
+        "status": "MODERATE_DRIFT"
+      },
+      {
+        "feature": "V14",
+        "psi": 0.078917,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V7",
+        "psi": 0.074764,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V6",
+        "psi": 0.067488,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V9",
+        "psi": 0.063503,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V20",
+        "psi": 0.054816,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V17",
+        "psi": 0.043671,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V27",
+        "psi": 0.043615,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V8",
+        "psi": 0.041847,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V13",
+        "psi": 0.040575,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V19",
+        "psi": 0.033302,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V10",
+        "psi": 0.032489,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V18",
+        "psi": 0.027094,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amount",
+        "psi": 0.022339,
+        "status": "STABLE"
+      },
+      {
+        "feature": "log_amount",
+        "psi": 0.022339,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V2",
+        "psi": 0.021255,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amt_to_global_24h_mean_ratio",
+        "psi": 0.019112,
+        "status": "STABLE"
+      },
+      {
+        "feature": "V16",
+        "psi": 0.010801,
+        "status": "STABLE"
+      },
+      {
+        "feature": "amount_cents_is_round",
+        "psi": 0.005274,
+        "status": "STABLE"
+      },
+      {
+        "feature": "is_weekend",
+        "psi": 0.0,
+        "status": "STABLE"
+      }
+    ],
+    "summary": {
+      "STABLE": 19,
+      "MODERATE_DRIFT": 9,
+      "SIGNIFICANT_DRIFT": 20
+    },
+    "max_psi": 12.433844
+  },
+  "score_drift_val_vs_test": {
+    "feature": "fraud_prob",
+    "psi": 0.011351,
+    "status": "STABLE"
+  },
+  "rows": {
+    "train": 198609,
+    "val": 42560,
+    "test": 42557
+  },
+  "runtime_seconds": 4.194
+}

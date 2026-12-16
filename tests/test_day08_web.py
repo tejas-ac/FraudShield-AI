@@ -16,8 +16,17 @@ def test_web_ui_served_at_root(api_client: TestClient) -> None:  # noqa: F811
     assert "FraudShield AI" in html
     assert "border-radius: 0px !important" in html
     assert 'id="f-mlat" type="number" step="any"' in html
+    assert "ULB (284K)" in html
+    assert "/reports/export.csv" in html
     for endpoint in ("/score", "/alerts", "/analytics/summary", "/demo-samples", "/copilot/explain"):
         assert endpoint in html
+
+
+def test_export_csv_report(api_client: TestClient) -> None:  # noqa: F811
+    res = api_client.get("/reports/export.csv")
+    assert res.status_code == 200
+    assert "text/csv" in res.headers["content-type"]
+    assert "transaction_id,created_at,account_id" in res.text
 
 
 def test_analytics_summary_includes_model_benchmark(api_client: TestClient) -> None:  # noqa: F811

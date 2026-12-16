@@ -2,13 +2,15 @@
 
 from __future__ import annotations
 
+import csv
+import io
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from sqlalchemy.orm import Session
 
 from src.api.schemas import (
@@ -19,7 +21,7 @@ from src.api.schemas import (
     ScoreTransactionRequest,
     ScoreTransactionResponse,
 )
-from src.config import Settings, get_logger, get_settings
+from src.config import DatasetName, Settings, get_logger, get_settings
 from src.copilot.gemini_copilot import FraudCopilot
 from src.db.database import get_db, init_db
 from src.db.models import AlertReview, TransactionRecord
@@ -30,26 +32,42 @@ logger = get_logger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    """Initialize database tables and load FraudEnsembleScorer once at startup."""
+    """Initialize database tables and load available FraudEnsembleScorers once at startup."""
     cfg: Settings = getattr(app.state, "settings", None) or get_settings()
     app.state.settings = cfg
     if getattr(app.state, "db_session_factory", None) is None:
         init_db()
-    if getattr(app.state, "scorer", None) is None:
-        model_dir = cfg.model_dataset_dir(cfg.PRIMARY_DATASET)
-        app.state.scorer = FraudEnsembleScorer.load(model_dir, dataset=cfg.PRIMARY_DATASET, settings=cfg)
-    logger.info("FraudShield AI API ready", extra={"dataset": cfg.PRIMARY_DATASET})
+    scorers: dict[str, FraudEnsembleScorer] = dict(getattr(app.state, "scorers", None) or {})
+    if getattr(app.state, "scorer", None) is not None:
+        scorers.setdefault(cfg.PRIMARY_DATASET, app.state.scorer)
+    for ds in ("sparkov", "ulb"):
+        if ds not in scorers:
+            model_dir = cfg.model_dataset_dir(ds)
+            if (model_dir / "ensemble_config.joblib").exists():
+                scorers[ds] = FraudEnsembleScorer.load(model_dir, dataset=ds, settings=cfg)
+    app.state.scorers = scorers
+    if cfg.PRIMARY_DATASET in scorers:
+        app.state.scorer = scorers[cfg.PRIMARY_DATASET]
+    logger.info(
+        "FraudShield AI API ready",
+        extra={"dataset": cfg.PRIMARY_DATASET, "loaded_datasets": sorted(scorers)},
+    )
     yield
 
 
 app = FastAPI(title="FraudShield AI", version="0.1.0", lifespan=lifespan)
 
 
-def _get_scorer(request: Request) -> FraudEnsembleScorer:
+def _get_scorer(request: Request, dataset: DatasetName | None = None) -> FraudEnsembleScorer:
+    cfg: Settings = getattr(request.app.state, "settings", None) or get_settings()
+    ds = dataset or cfg.PRIMARY_DATASET
+    scorers: dict[str, FraudEnsembleScorer] = getattr(request.app.state, "scorers", None) or {}
+    if ds in scorers:
+        return scorers[ds]
     scorer = getattr(request.app.state, "scorer", None)
-    if scorer is None:
-        raise HTTPException(status_code=503, detail="Model scorer is not loaded.")
-    return scorer
+    if scorer is not None and (dataset is None or getattr(scorer, "dataset", None) == ds):
+        return scorer
+    raise HTTPException(status_code=503, detail=f"Model scorer for dataset {ds!r} is not loaded.")
 
 
 def _get_db_session(request: Request):
@@ -75,11 +93,14 @@ def web_ui() -> FileResponse:
 @app.get("/health")
 def health(request: Request) -> dict[str, Any]:
     cfg: Settings = getattr(request.app.state, "settings", None) or get_settings()
+    scorers = getattr(request.app.state, "scorers", None) or {}
     scorer = getattr(request.app.state, "scorer", None)
+    available = sorted(scorers.keys()) if scorers else ([cfg.PRIMARY_DATASET] if scorer is not None else [])
     return {
         "status": "ok",
         "dataset": cfg.PRIMARY_DATASET,
-        "model_loaded": scorer is not None,
+        "available_datasets": available,
+        "model_loaded": bool(available),
     }
 
 
@@ -87,10 +108,13 @@ def health(request: Request) -> dict[str, Any]:
 def score_transaction(
     payload: ScoreTransactionRequest,
     request: Request,
+    dataset: DatasetName | None = Query(None),
     db: Session = Depends(_get_db_session),
 ) -> ScoreTransactionResponse:
-    scorer = _get_scorer(request)
-    txn_dict = payload.model_dump(exclude={"user_history", "merchant_recent_count_24h", "explain"})
+    cfg: Settings = getattr(request.app.state, "settings", None) or get_settings()
+    ds: DatasetName = dataset or payload.dataset or cfg.PRIMARY_DATASET
+    scorer = _get_scorer(request, ds)
+    txn_dict = payload.model_dump(exclude={"dataset", "user_history", "merchant_recent_count_24h", "explain"})
     result = scorer.predict_raw_transaction(
         txn_dict,
         user_history=payload.user_history,
@@ -100,9 +124,9 @@ def score_transaction(
 
     expl_json = json.dumps(result["explanation"]) if result["explanation"] is not None else None
     record = TransactionRecord(
-        account_id=payload.account_id,
-        merchant=payload.merchant,
-        category=payload.category,
+        account_id="ulb_anon" if ds == "ulb" else payload.account_id,
+        merchant="ULB Transaction" if ds == "ulb" else payload.merchant,
+        category="ulb_anonymized" if ds == "ulb" else payload.category,
         amount=float(payload.amount),
         unix_time=int(payload.unix_time),
         fraud_prob=float(result["fraud_prob"]),
@@ -194,9 +218,9 @@ def _read_json_if_exists(path: Path) -> Any:
 
 
 @app.get("/analytics/summary")
-def analytics_summary(request: Request) -> dict[str, Any]:
+def analytics_summary(request: Request, dataset: DatasetName | None = Query(None)) -> dict[str, Any]:
     cfg: Settings = getattr(request.app.state, "settings", None) or get_settings()
-    ds = cfg.PRIMARY_DATASET
+    ds: DatasetName = dataset or cfg.PRIMARY_DATASET
     mdir = cfg.model_dataset_dir(ds)
     return {
         "dataset": ds,
@@ -209,13 +233,65 @@ def analytics_summary(request: Request) -> dict[str, Any]:
 
 
 @app.get("/demo-samples")
-def demo_samples(request: Request) -> Any:
+def demo_samples(request: Request, dataset: DatasetName | None = Query(None)) -> Any:
     cfg: Settings = getattr(request.app.state, "settings", None) or get_settings()
-    path = cfg.ARTIFACTS_DIR / "demo_samples.json"
+    ds: DatasetName = dataset or cfg.PRIMARY_DATASET
+    filename = "demo_samples.json" if ds == "sparkov" else f"demo_samples_{ds}.json"
+    path = cfg.ARTIFACTS_DIR / filename
     data = _read_json_if_exists(path)
     if data is None:
-        raise HTTPException(status_code=404, detail="demo_samples.json not found.")
+        raise HTTPException(status_code=404, detail=f"{filename} not found.")
     return data
+
+
+@app.get("/reports/export.csv")
+def export_csv_report(db: Session = Depends(_get_db_session)) -> StreamingResponse:
+    """Export scored transaction history and analyst review statuses as a clean CSV report."""
+    rows = db.query(TransactionRecord).order_by(TransactionRecord.id.desc()).all()
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(
+        [
+            "transaction_id",
+            "created_at",
+            "account_id",
+            "merchant",
+            "category",
+            "amount",
+            "unix_time",
+            "fraud_prob",
+            "decision",
+            "ae_anomaly_score",
+            "latency_ms",
+            "review_status",
+            "analyst_note",
+        ]
+    )
+    for r in rows:
+        alert = r.alert
+        writer.writerow(
+            [
+                r.id,
+                r.created_at.isoformat() if r.created_at else "",
+                r.account_id,
+                r.merchant,
+                r.category,
+                f"{r.amount:.2f}",
+                r.unix_time,
+                f"{r.fraud_prob:.6f}",
+                r.decision,
+                f"{r.ae_anomaly_score:.6f}",
+                f"{r.latency_ms:.3f}",
+                alert.status if alert else "AUTO_APPROVED",
+                (alert.analyst_note or "") if alert else "",
+            ]
+        )
+    buf.seek(0)
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": "attachment; filename=fraudshield_audit_report.csv"},
+    )
 
 
 @app.post("/copilot/explain", response_model=CopilotExplainResponse)
