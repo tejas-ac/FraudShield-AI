@@ -62,6 +62,7 @@ class Settings(BaseSettings):
 
     PRIMARY_DATASET: DatasetName = "sparkov"
     DATABASE_URL: str = "sqlite:///data/fraudshield.db"
+    ALLOWED_ORIGINS: str = "http://localhost:8501,http://127.0.0.1:8501"
     GEMINI_API_KEY: SecretStr | None = Field(default=None, repr=False)
 
     BASE_DIR: Path = Field(default_factory=lambda: _DEFAULT_BASE_DIR)
@@ -152,11 +153,17 @@ class Settings(BaseSettings):
         self.features_dataset_dir(dataset).mkdir(parents=True, exist_ok=True)
         self.model_dataset_dir(dataset).mkdir(parents=True, exist_ok=True)
 
+    def allowed_origins_list(self) -> list[str]:
+        """Parse comma-separated `ALLOWED_ORIGINS` into a clean list of origin URLs."""
+        origins = [item.strip() for item in self.ALLOWED_ORIGINS.split(",") if item.strip()]
+        return origins or ["http://localhost:8501", "http://127.0.0.1:8501"]
+
     def safe_dict(self) -> dict[str, Any]:
         """Return a dictionary safe for structured logging with secrets stripped."""
         return {
             "PRIMARY_DATASET": self.PRIMARY_DATASET,
             "DATABASE_URL": self.DATABASE_URL,
+            "ALLOWED_ORIGINS": self.allowed_origins_list(),
             "BASE_DIR": str(self.BASE_DIR),
             "DATA_DIR": str(self.DATA_DIR),
             "RAW_DATA_DIR": str(self.RAW_DATA_DIR),
